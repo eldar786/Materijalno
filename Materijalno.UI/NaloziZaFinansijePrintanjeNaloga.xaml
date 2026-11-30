@@ -6,10 +6,67 @@
         </DataTemplate>
     </ResourceDictionary></UserControl.Resources>
 
-    <Grid Background="#F1F5F7"><StackPanel Width="600" Margin="30" VerticalAlignment="Top">
-<TextBlock Text="Finansijski nalog – pregled i štampa" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,25" Foreground="#203447"/>
-<WrapPanel Margin="0,8"><TextBlock Text="Godina" Width="140"/><TextBox x:Name="txtGodina" Text="{Binding Godina, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" Width="100"/></WrapPanel>
-<WrapPanel Margin="0,8"><TextBlock Text="Broj kalkulacije" Width="140"/><TextBox x:Name="txtBrojKalkulacije" Text="{Binding Brfak, UpdateSourceTrigger=PropertyChanged}" Width="200"/></WrapPanel>
-<Button Content="Pregled i štampa" Click="stampa_button" HorizontalAlignment="Left" Padding="18,9" Margin="0,24" Style="{StaticResource FinancePrimaryButton}"/>
-</StackPanel></Grid>
+    <Grid Background="#F1F5F7"><Border MaxWidth="600"
+        Margin="30"
+        Padding="28"
+        VerticalAlignment="Top"
+        Background="#FFFFFF"
+        BorderBrush="#DCE4EC"
+        BorderThickness="1"
+        CornerRadius="14">
+
+    <StackPanel>
+        <TextBlock Text="Finansijski nalog – pregled i štampa"
+                   FontSize="24"
+                   FontWeight="SemiBold"
+                   Foreground="#203447"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,18"/>
+
+        <Border Height="1"
+                Background="#E5EBF1"
+                Margin="0,0,0,20"/>
+
+        <Label Content="Godina"
+               Target="{Binding ElementName=txtGodina}"
+               FontSize="14"
+               FontWeight="SemiBold"
+               Foreground="#33485C"
+               Padding="0,0,0,6"/>
+
+        <TextBox x:Name="txtGodina"
+                 Text="{Binding Godina, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"
+                 Width="120"
+                 MinHeight="38"
+                 HorizontalAlignment="Left"
+                 VerticalContentAlignment="Center"
+                 Padding="10,0"
+                 FontSize="14"
+                 Margin="0,0,0,16"/>
+
+        <Label Content="Broj kalkulacije"
+               Target="{Binding ElementName=txtBrojKalkulacije}"
+               FontSize="14"
+               FontWeight="SemiBold"
+               Foreground="#33485C"
+               Padding="0,0,0,6"/>
+
+        <TextBox x:Name="txtBrojKalkulacije"
+                 Text="{Binding Brfak, UpdateSourceTrigger=PropertyChanged}"
+                 Width="240"
+                 MinHeight="38"
+                 HorizontalAlignment="Left"
+                 VerticalContentAlignment="Center"
+                 Padding="10,0"
+                 FontSize="14"/>
+
+        <Button Content="Pregled i štampa"
+                Click="stampa_button"
+                Style="{StaticResource FinancePrimaryButton}"
+                HorizontalAlignment="Left"
+                MinHeight="40"
+                Padding="18,9"
+                Margin="0,24,0,0"/>
+    </StackPanel>
+</Border></Grid>
 </UserControl>
