@@ -30,12 +30,12 @@ namespace Materijalno.Model.Services
             return int.Parse(value, CultureInfo.InvariantCulture);
         }
 
-        public StockBalance Balance(int material, int warehouse, int excludedId = 0, Guid? excludedPair = null, DateTime? at = null)
+        public StockBalance Balance(string material, int warehouse, int excludedId = 0, Guid? excludedPair = null, DateTime? at = null)
         {
             using (var db = _create()) return Balance(db, material, warehouse, excludedId, excludedPair, at);
         }
 
-        internal static StockBalance Balance(materijalno_knjigovodstvoContext db, int material, int warehouse,
+        internal static StockBalance Balance(materijalno_knjigovodstvoContext db, string material, int warehouse,
             int excludedId = 0, Guid? excludedPair = null, DateTime? at = null)
         {
             var query = db.Mat.Where(m => m.Ident == material && m.Kljnaz == warehouse && m.Id != excludedId);
@@ -50,12 +50,12 @@ namespace Materijalno.Model.Services
             return new StockBalance { Quantity = query.Sum(m => m.Kolic) ?? 0, Value = query.Sum(m => m.Vrijed) ?? 0 };
         }
 
-        public decimal? ReturnPrice(int material, int warehouse, int excludedId = 0)
+        public decimal? ReturnPrice(string material, int warehouse, int excludedId = 0)
         {
             using (var db = _create()) return ReturnPrice(db, material, warehouse, excludedId);
         }
 
-        private static decimal? ReturnPrice(materijalno_knjigovodstvoContext db, int material, int warehouse, int excludedId)
+        private static decimal? ReturnPrice(materijalno_knjigovodstvoContext db, string material, int warehouse, int excludedId)
         {
             return db.Mat.Where(m => m.Ident == material && m.Kljnaz == warehouse && m.Id != excludedId && m.Nc != null)
                 // izlazi1p.scx opens Mat ordered by its Brfak index, then uses
@@ -66,8 +66,18 @@ namespace Materijalno.Model.Services
         public string ReserveDocumentNumber(string status, int year)
         {
             using (var db = _create())
-            using (var transaction = db.Database.BeginTransaction(IsolationLevel.Serializable))
             {
+                if (db.Database.CurrentTransaction != null) return ReserveDocumentNumber(db, status, year);
+                using (var transaction = db.Database.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    string number = ReserveDocumentNumber(db, status, year);
+                    transaction.Commit(); return number;
+                }
+            }
+        }
+
+        private static string ReserveDocumentNumber(materijalno_knjigovodstvoContext db, string status, int year)
+        {
                 LockLedger(db);
                 string name = status == "I" || status == "V" ? "PROMET_IV" : "PROMET_" + status;
                 string prefix = status == "U" ? "10-" : status == "M" ? "M-" : "61-";
@@ -75,9 +85,8 @@ namespace Materijalno.Model.Services
                     .Select(m => m.Brfak).ToList();
                 int maximum = numbers.Select(n => { int parsed; return int.TryParse(n.Substring(prefix.Length), out parsed) ? parsed : 0; }).DefaultIfEmpty(0).Max();
                 int number = NextNumber(db, name, year, maximum);
-                db.SaveChanges(); transaction.Commit();
+                db.SaveChanges();
                 return prefix + number.ToString(CultureInfo.InvariantCulture);
-            }
         }
 
         internal static int NextNumber(materijalno_knjigovodstvoContext db, string name, int year, int importedMaximum)
@@ -97,9 +106,19 @@ namespace Materijalno.Model.Services
             if (input == null) throw new InvalidOperationException("Nema stavke za snimanje.");
             if (input.Status == "M") return SaveTransfer(input);
             using (var db = _create())
-            using (var transaction = db.Database.BeginTransaction(IsolationLevel.Serializable))
             using (db.AllowPosting())
             {
+                if (db.Database.CurrentTransaction != null) return Save(db, input);
+                using (var transaction = db.Database.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    var saved = Save(db, input);
+                    transaction.Commit(); return saved;
+                }
+            }
+        }
+
+        private static Mat Save(materijalno_knjigovodstvoContext db, Mat input)
+        {
                 LockLedger(db);
                 ValidateIdentity(db, input);
                 var stored = input.Id == 0 ? db.Mat.IgnoreQueryFilters().SingleOrDefault(m => m.LineToken == input.LineToken)
@@ -111,7 +130,7 @@ namespace Materijalno.Model.Services
                 if (existed) EnsureMutable(db, stored, changed);
                 decimal quantity = Math.Abs(input.Kolic ?? 0);
                 if (quantity <= 0) throw new InvalidOperationException("Količina mora biti veća od nule.");
-                var stock = Balance(db, input.Ident.Value, input.Kljnaz.Value, stored?.Id ?? 0);
+                var stock = Balance(db, input.Ident, input.Kljnaz.Value, stored?.Id ?? 0);
                 decimal price;
                 decimal value;
                 switch (input.Status)
@@ -132,31 +151,44 @@ namespace Materijalno.Model.Services
                         quantity = -quantity; value = -value;
                         break;
                     case "V":
-                        var lastPrice = existed && !changed ? stored.Nc : ReturnPrice(db, input.Ident.Value, input.Kljnaz.Value, stored?.Id ?? 0);
-                        if (!lastPrice.HasValue) throw new InvalidOperationException("Nema ranije nabavne cijene za povrat u odabrano skladište.");
+                        var lastPrice = existed && !changed ? stored.Nc : ReturnPrice(db, input.Ident, input.Kljnaz.Value, stored?.Id ?? 0);
+                        // izlazi1p.scx accepts a return only when nacij > 0.
+                        if (!lastPrice.HasValue || lastPrice.Value <= 0)
+                            throw new InvalidOperationException("Nema ranije nabavne cijene veće od nule za povrat u odabrano skladište.");
                         price = lastPrice.Value; value = LedgerMath.Money(quantity * price);
                         break;
                     case "P":
                         if (db.Mat.Any(m => m.Status == "P" && m.Ident == input.Ident && m.Kljnaz == input.Kljnaz && m.Id != input.Id))
                             throw new InvalidOperationException("Početno stanje za taj materijal i skladište već postoji.");
-                        if (!input.Nc.HasValue || input.Nc < 0) throw new InvalidOperationException("Unesite poznatu početnu cijenu ili vrijednost; cijena se ne može izmisliti.");
+                        // unpoc.scx rejects EMPTY(m.nc), including numeric zero.
+                        if (!input.Nc.HasValue || LedgerMath.Price(input.Nc.Value) <= 0)
+                            throw new InvalidOperationException("Unesite nabavnu cijenu (NC) veću od nule.");
                         price = LedgerMath.Price(input.Nc.Value); value = LedgerMath.Money(quantity * price);
-                        input.Datun = new DateTime(ActiveYear(db), 1, 1); input.Datnar = input.Datun;
+                        // unpoc.scx sets DATUN from YEAR(DATE()) only on INSERT.
+                        // Editing an existing opening must keep its saved date.
+                        if (!existed)
+                        {
+                            input.Datun = new DateTime(DateTime.Today.Year, 1, 1);
+                            input.Datnar = input.Datun;
+                        }
+                        else input.Datun = stored.Datun;
                         break;
                     default: throw new InvalidOperationException("Nepoznata vrsta prometa.");
                 }
                 if (stock.Quantity + quantity < 0) throw new InvalidOperationException("Izmjena bi napravila negativnu zalihu.");
                 input.Kolic = quantity; input.Nc = price; input.Vrijed = value;
-                input.Kontosklad = Account(db, input.Ident.Value, input.Kljnaz.Value);
-                input.Konto1 = db.TabelaMaterijala.Single(m => m.Ident == input.Ident).Konto1;
+                input.Kontosklad = Account(db, input.Ident, input.Kljnaz.Value);
+                var material = db.TabelaMaterijala.Single(m => m.Ident == input.Ident);
+                input.Konto1 = material.Konto1;
+                if (input.Status == "P") input.Konto2 = material.Konto2 ?? "";
                 input.Kljnaz1 = null; input.Kontosklad1 = null; input.Medus = "";
-                input.IsDraft = false; input.IsArchived = false; input.BookYear = ActiveYear(db);
+                input.IsDraft = false; input.IsArchived = false;
+                input.BookYear = input.Status == "P" && input.Datun.HasValue ? input.Datun.Value.Year : ActiveYear(db);
                 input.DocumentId = Document(db, input.Status, input.BookYear, input.Brfak ?? "", input.Kljnaz.Value).Id;
                 if (stored == null) { stored = input; db.Mat.Add(stored); }
                 else Apply(db, stored, input);
-                db.SaveChanges(); transaction.Commit();
+                db.SaveChanges();
                 return stored;
-            }
         }
 
         public static Mat CreateTransferDraft()
@@ -187,10 +219,21 @@ namespace Materijalno.Model.Services
 
         public Mat SaveTransfer(Mat input)
         {
+            if (input == null) throw new InvalidOperationException("Nema stavke za snimanje.");
             using (var db = _create())
-            using (var transaction = db.Database.BeginTransaction(IsolationLevel.Serializable))
             using (db.AllowPosting())
             {
+                if (db.Database.CurrentTransaction != null) return SaveTransfer(db, input);
+                using (var transaction = db.Database.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    var saved = SaveTransfer(db, input);
+                    transaction.Commit(); return saved;
+                }
+            }
+        }
+
+        private static Mat SaveTransfer(materijalno_knjigovodstvoContext db, Mat input)
+        {
                 LockLedger(db);
                 ValidateIdentity(db, input);
                 NormalizeTransferDefaults(input);
@@ -209,21 +252,21 @@ namespace Materijalno.Model.Services
                 bool existed = source != null && !source.IsDraft;
                 bool changed = existed && (source.Kljnaz != sourceWarehouse || source.Kljnaz1 != destinationWarehouse || source.Ident != input.Ident || Math.Abs(source.Kolic ?? 0) != quantity);
                 if (existed) EnsureMutable(db, source, changed);
-                var stock = Balance(db, input.Ident.Value, sourceWarehouse, 0, selected?.TransferPairId);
+                var stock = Balance(db, input.Ident, sourceWarehouse, 0, selected?.TransferPairId);
                 decimal amount = LedgerMath.IssueValue(stock, quantity);
                 decimal price = existed && !changed ? source.Nc ?? stock.UnitCost : stock.UnitCost;
                 if (existed && !changed) amount = Math.Abs(source.Vrijed ?? 0);
                 if (existed && changed && destination != null)
                 {
-                    var targetStock = Balance(db, destination.Ident.Value, destination.Kljnaz.Value, 0, pairId);
+                    var targetStock = Balance(db, destination.Ident, destination.Kljnaz.Value, 0, pairId);
                     if (targetStock.Quantity < 0) throw new InvalidOperationException("Odredište je već koristilo preneseni materijal.");
                 }
                 var document = Document(db, "M", ActiveYear(db), input.Brfak ?? "", sourceWarehouse);
                 if (source == null) { source = CreateTransferDraft(); db.Mat.Add(source); }
                 if (destination == null) { destination = CreateTransferDraft(); db.Mat.Add(destination); }
                 var materialAccount = db.TabelaMaterijala.Single(m => m.Ident == input.Ident).Konto1;
-                int sourceAccount = Account(db, input.Ident.Value, sourceWarehouse);
-                int targetAccount = Account(db, input.Ident.Value, destinationWarehouse);
+                int sourceAccount = Account(db, input.Ident, sourceWarehouse);
+                int targetAccount = Account(db, input.Ident, destinationWarehouse);
                 foreach (var row in new[] { source, destination })
                 {
                     if (!existed)
@@ -246,9 +289,8 @@ namespace Materijalno.Model.Services
                 destination.Kljnaz = destinationWarehouse; destination.Kljnaz1 = sourceWarehouse; destination.Kolic = quantity; destination.Vrijed = amount;
                 destination.Kontosklad = targetAccount; destination.Kontosklad1 = sourceAccount; destination.Medus = "1";
                 if (selected != null && input.RowVersion != null) db.Entry(selected).Property(m => m.RowVersion).OriginalValue = input.RowVersion;
-                db.SaveChanges(); transaction.Commit();
+                db.SaveChanges();
                 return destination;
-            }
         }
 
         public void Delete(Mat input)
@@ -267,7 +309,7 @@ namespace Materijalno.Model.Services
                     if (!current.IsDraft)
                     {
                         EnsureMutable(db, current, true);
-                        var remaining = Balance(db, current.Ident.Value, current.Kljnaz.Value, current.Id);
+                        var remaining = Balance(db, current.Ident, current.Kljnaz.Value, current.Id);
                         if (remaining.Quantity < 0) throw new InvalidOperationException("Brisanje bi napravilo negativnu zalihu.");
                     }
                     db.Mat.Remove(current);
@@ -279,14 +321,15 @@ namespace Materijalno.Model.Services
 
         private static void ValidateIdentity(materijalno_knjigovodstvoContext db, Mat input)
         {
-            if (!input.Ident.HasValue || !db.TabelaMaterijala.Any(m => m.Ident == input.Ident)) throw new InvalidOperationException("Materijal ne postoji u šifarniku.");
+            input.Ident = MaterialIdentifier.Normalize(input.Ident);
+            if (!MaterialIdentifier.IsValid(input.Ident) || !db.TabelaMaterijala.Any(m => m.Ident == input.Ident)) throw new InvalidOperationException("Materijal ne postoji u šifarniku.");
             if (!input.Kljnaz.HasValue || !db.SifarnikSkladista.Any(w => w.Kljnaz == input.Kljnaz)) throw new InvalidOperationException("Skladište ne postoji u šifarniku.");
             if (input.Status != "P" && (!input.Datun.HasValue || input.Datun.Value.Year != ActiveYear(db))) throw new InvalidOperationException("Datum mora pripadati otvorenoj knjigovodstvenoj godini.");
             if (input.Status != "P" && (string.IsNullOrWhiteSpace(input.Brfak) || string.IsNullOrWhiteSpace(input.Brdok)))
                 throw new InvalidOperationException("Unesite broj kalkulacije i izvornog dokumenta.");
         }
 
-        internal static int Account(materijalno_knjigovodstvoContext db, int material, int warehouse)
+        internal static int Account(materijalno_knjigovodstvoContext db, string material, int warehouse)
         {
             var account = db.SifarnikMaterijalSkladisteKonto.SingleOrDefault(m => m.Sifmat == material && m.Sifskla == warehouse)?.Sifkonta;
             if (!account.HasValue || !db.SifarnikKonta.Any(c => c.Sifkonta == account))

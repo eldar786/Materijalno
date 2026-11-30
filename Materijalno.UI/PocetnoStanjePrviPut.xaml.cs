@@ -23,6 +23,54 @@ namespace Materijalno.UI
         public PocetnoStanjePrviPut()
         {
             InitializeComponent();
+            DataContextChanged += Opening_DataContextChanged;
+        }
+
+        private void Opening_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (e.OldValue is PocetnoStanjePrviPutViewModel oldVm)
+            {
+                oldVm.RequestFocusQuantity -= FocusQuantity;
+                oldVm.RequestFocusPrice -= FocusPrice;
+            }
+            if (e.NewValue is PocetnoStanjePrviPutViewModel newVm)
+            {
+                newVm.RequestFocusQuantity += FocusQuantity;
+                newVm.RequestFocusPrice += FocusPrice;
+            }
+        }
+
+        private void FocusQuantity() => FocusAmount(txtKolic);
+        private void FocusPrice() => FocusAmount(txtNc);
+
+        private void FocusAmount(TextBox input)
+        {
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (input.IsEnabled && input.IsVisible)
+                {
+                    Keyboard.Focus(input);
+                    input.SelectAll();
+                }
+            }), System.Windows.Threading.DispatcherPriority.ContextIdle);
+        }
+
+        private void Reference_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            var input = sender as TextBox;
+            if (input == null || input.IsKeyboardFocusWithin) return;
+            input.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+            if (Validation.GetHasError(input)) return;
+            var vm = DataContext as PocetnoStanjePrviPutViewModel;
+            if (vm?.IsEntryEditable == true) vm.Osvjezi();
+        }
+
+        private void Amount_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            var input = sender as TextBox;
+            if (input == null || input.IsKeyboardFocusWithin || !Helpers.QuantityInput.Commit(input)) return;
+            var vm = DataContext as PocetnoStanjePrviPutViewModel;
+            if (vm?.IsEntryEditable == true) vm.NabavnaCijena();
         }
        
         
@@ -30,6 +78,17 @@ namespace Materijalno.UI
         {
             if (e.Key == Key.Enter)
             {
+                if (ReferenceEquals(sender, txtNc) && DataContext is PocetnoStanjePrviPutViewModel vm && vm.IsEntryEditable)
+                {
+                    e.Handled = true;
+                    if (!Helpers.QuantityInput.Commit(txtNc)) return;
+                    try { vm.ValidatePrice(); vm.NabavnaCijena(); }
+                    catch (InvalidOperationException error)
+                    {
+                        MessageBox.Show(error.Message, "Početno stanje", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+                }
                 (sender as UIElement)?.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
                 e.Handled = true;
             }

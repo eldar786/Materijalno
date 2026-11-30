@@ -26,8 +26,11 @@ using Newtonsoft.Json.Linq;
 
 namespace Materijalno.ViewModel
 {
-    public class UlazMaterijalaViewModel : INotifyPropertyChanged
+    public class UlazMaterijalaViewModel : INotifyPropertyChanged, Services.IActivePrometEntry
     {
+        public bool HasUnsavedEntry => novaStavkaUToku ||
+            (CurrentItemMat != null && CurrentItemMat.Id > 0 && CurrentItemMat.IsDraft);
+
         #region Fields
 
         private ApplicationViewModel _avm;
@@ -840,21 +843,24 @@ namespace Materijalno.ViewModel
         }
                 private void Print() { if (CurrentItemMat == null || CurrentItemMat.IsDraft) throw new InvalidOperationException("Prvo snimite kalkulaciju."); OnPrintEvent?.Invoke(); }
 
+        public void OsvjeziNazivKomitenta()
+        {
+            string code = CurrentItemMat?.Analst?.Trim();
+            CurrentNazivZaSifruKomitenta = string.IsNullOrEmpty(code) ? "" :
+                StaraSifra_Ime_List?.FirstOrDefault(row => row != null &&
+                    string.Equals(row.STARA_SIFRA?.Trim(), code, StringComparison.OrdinalIgnoreCase))?.IME ?? "";
+        }
+
         private void Osvjezi()
         {
             var dbContext = new materijalno_knjigovodstvoContext();
 
             // Ident kolona
-            int? maxValue_SifraMat = dbContext.Mat
-                .Max(row => row.Ident);
 
-            int? minValue_SifraMat = dbContext.Mat
-                .Min(row => row.Ident);
-
-            if (CurrentItemMat.Ident < minValue_SifraMat || CurrentItemMat.Ident > maxValue_SifraMat)
+            if (!string.IsNullOrWhiteSpace(CurrentItemMat.Ident) && !dbContext.TabelaMaterijala.Any(row => row.Ident == CurrentItemMat.Ident))
             {
                 System.Windows.MessageBox.Show("Materijal ne postoji!", "Upozorenje", MessageBoxButton.OK, MessageBoxImage.Information);
-                CurrentItemMat.Ident = 0;
+                CurrentItemMat.Ident = null;
             }
 
 
@@ -895,6 +901,7 @@ namespace Materijalno.ViewModel
                     Kljnaz1 = 0,
                     Status = "U",
                     Redbr = 1,
+                    Kolic = 0m,
                     Brnar = "",
                     Konto2 = "",
                     Kontosklad1 = 0,
@@ -1012,7 +1019,7 @@ namespace Materijalno.ViewModel
 
                         // NOVI MATERIJAL
                         Ident = null,
-                        Kolic = null,
+                        Kolic = 0m,
                         Nc = null,
                         Vrijed = null,
                         Fvrijed = "",
@@ -1093,8 +1100,8 @@ namespace Materijalno.ViewModel
 
             if (string.IsNullOrWhiteSpace(CurrentItemMat.Analst) ||
                 string.IsNullOrWhiteSpace(CurrentItemMat.Brdok) ||
-                !CurrentItemMat.Ident.HasValue ||
-                CurrentItemMat.Ident.Value <= 0 ||
+                string.IsNullOrWhiteSpace(CurrentItemMat.Ident) ||
+                !Materijalno.Model.Services.MaterialIdentifier.IsValid(CurrentItemMat.Ident) ||
                 !CurrentItemMat.Kolic.HasValue ||
                 CurrentItemMat.Kolic.Value <= 0 ||
                 string.IsNullOrWhiteSpace(CurrentItemMat.Fvrijed))
@@ -1272,6 +1279,7 @@ namespace Materijalno.ViewModel
                     // Ostala početna polja
                     Status = "U",
                     Brnar = "",
+                    Kolic = 0m,
                     Konto2 = "",
                     Kontosklad1 = 0,
                     Tarifa = "1",
@@ -1580,16 +1588,7 @@ namespace Materijalno.ViewModel
             CurrentItemTabMaterijala = TebelaMaterijalaList.FirstOrDefault();
 
             // Pronađi naziv komitenta
-            CurrentNazivZaSifruKomitenta = "";
-
-            if (StaraSifra_Ime_List != null &&
-                !string.IsNullOrWhiteSpace(CurrentItemMat.Analst))
-            {
-                CurrentNazivZaSifruKomitenta =
-                    StaraSifra_Ime_List
-                        .FirstOrDefault(row =>
-                            row.STARA_SIFRA == CurrentItemMat.Analst)?.IME ?? "";
-            }
+            OsvjeziNazivKomitenta();
 
             // Ako je korisnik odabrao novog komitenta
             if (selectedKomitent != null && novaStavkaUToku)

@@ -89,7 +89,7 @@ namespace Materijalno.UI.Izvjestaji
         {
             reportDt = new DataTable("UnosInventurnogStanja");
 
-            reportDt.Columns.Add("Ident").DataType = typeof(int);
+            reportDt.Columns.Add("Ident").DataType = typeof(string);
             reportDt.Columns.Add("NazMat").DataType = typeof(string);
             reportDt.Columns.Add("Kolic").DataType = typeof(decimal);
             reportDt.Columns.Add("Vrijed").DataType = typeof(decimal);
@@ -191,6 +191,7 @@ namespace Materijalno.UI.Izvjestaji
             ReportDataSource ds = new ReportDataSource("DataSet1", reportDt);
             PathHelper pathHelper = new PathHelper();
             this._reportViewer.LocalReport.ReportPath = pathHelper.MExecutableRootDirectory + "\\Izvjestaji\\UnosInventurnogStanja.rdlc";
+            _reportViewer.LocalReport.DataSources.Clear();
             _reportViewer.LocalReport.DataSources.Add(ds);
             try
             {

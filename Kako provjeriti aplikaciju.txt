@@ -161,3 +161,132 @@ Ponovo pokrenuti aplikaciju/F5 prije rada sa osvježenim podacima.
 
 Backup prije: C:\Program Files\Microsoft SQL Server\MSSQL15.LUTRIJASQL\MSSQL\Backup\materijalno_fox_20261105_102038_20261110_102040.bak
 Backup poslije: C:\Program Files\Microsoft SQL Server\MSSQL15.LUTRIJASQL\MSSQL\Backup\materijalno_fox_20261105_102038_20261110_103304.bak
+
+
+11.11.2026. - Stanje zaliha / Za sva skladišta / Fajl
+- Dodato dugme Fajl pored Štampa. Izabrati Do datuma i kliknuti Fajl.
+- Izvoz piše C:\zalihe\zalihesve.TXT; folder se kreira po potrebi, postojeći fajl zamjenjuje se novim.
+- Format je Fox REPORT FORM zalihsve ... TO FILE ... ASCII iz originalnog matvm.exe: Windows-1250 bez BOM-a, CRLF, iste kolone, cijele riječi u nazivima, isti redoslijed šifara i skladišta, podzbirovi i stranice. Izvorne vodeće nule u šiframa se čuvaju.
+- Zadržan izvorni uslov datun<=izabrani datum i redbr<>0, s knjigovodstvenom godinom izabranog datuma nove aplikacije.
+- Za 31.10.2026. generisan fajl identičan korisnikovom Fox primjeru bajt-po-bajt: 24.863 bajta, 319 redova, 11 stranica.
+- Prošlo 18 provjera, uključujući kreiranje/prepisivanje fajla i raspored WPF dugmeta. Korisnikov originalni fajl ostao je nepromijenjen.
+- Izmjena kompajlirana u Debug i postavljena u artifacts/FoxApp i artifacts/PrometTest. Konfiguracije i podaci u bazama nisu mijenjani. Restartovati aplikaciju/F5.
+
+
+11.11.2026. - Vidljivost Broja kalkulacije u Nalozima za finansije
+- Ispravljeno na sva četiri ekrana: Ulaz u centralni magacin, Zaduženje prodavnice, Međuskladišnica i Povrat u skladište.
+- Preveliki vertikalni padding uz zajednički TextBox predložak ostavljao je samo 6 piksela za tekst. Smanjen je sa 8 na 4, pa sada postoje 22 piksela za tekst visine 18,62.
+- Vizuelno provjerena sva četiri stvarna WPF ekrana i dvosmjerna veza unosa s ViewModelom. Dugme Formiraj nije pokretano; baze i konfiguracije nisu mijenjane.
+- Ispravka je kompajlirana i postavljena u Debug, artifacts/FoxApp i artifacts/PrometTest uz backup prethodnog UI-a. Ponovo pokrenuti aplikaciju/F5.
+
+17.11.2026. - Šifre materijala i vodeće nule
+- U postojećoj bazi materijalno_fox_20261105_102038 šifre se sada čuvaju kao varchar(9), prema Fox poljima C(9): dbo.mat.ident, dbo.inv.ident, dbo.tabela_materijala.ident i dbo.sifarnik_materijal_skladiste_konto.Sifmat.
+- Vraćene su izvorne šifre 087001 do 098001 prema Fox podacima. Nule nisu dodavane svim šiframa; npr. šifra 2 ostaje 2. Noviji unosi iz WPF aplikacije povezani su sa istim materijalom i sačuvani.
+- Provjereno svih 5.645 redova povezanih tabela. 867 redova u tim tabelama ima šifru s vodećom nulom (735 u mat). Količine, cijene, vrijednosti, dokumenti, finansijski nalozi i brojači nisu promijenjeni; tehnički row_version se prirodno osvježava pri SQL UPDATE.
+- Unos šifre u šest ekrana prometa/inventure sada koristi tekst: 094001 ostaje 094001 nakon promjene fokusa i snimanja. Koristiti punu šifru iz šifarnika; 94001 i 094001 sada su različiti tekstovi.
+- Prošli su rollback proba i konačna transakcija (5.853 provjere), 56 provjera WPF unosa/16 izvještaja i 37 završnih provjera na postojećim podacima, uključujući salda i TXT izvoz.
+- Nije kreirana nova baza. Oracle nije pozivan. Hash provjera potvrdila je da je svih 61 Fox datoteka ostalo nepromijenjeno. Konekcije i Oracle TESTPDB postavke sačuvane su bez izmjena.
+- Izvršne datoteke i izvještaji postavljeni su u Debug, artifacts/FoxApp i artifacts/PrometTest. Pokrenuti Pokreni Materijalno.cmd ili F5 iz D:\Materijalno Novo. Stare verzije binarnih datoteka ne koristiti sa promijenjenom šemom.
+- Za provjeru: otvoriti Promet, odabrati postojeći materijal 094001 i promijeniti polje; nula mora ostati, a naziv materijala mora biti prepoznat. Pri stvarnom unosu popuniti ostala obavezna polja i Snimi. Pri ponovnom otvaranju dokumenta šifra mora ostati 094001.
+- SQL provjera: SELECT id, ident FROM dbo.mat WHERE ident='094001'; SELECT ident,nazmat FROM dbo.tabela_materijala WHERE ident IN ('087001','088001','090001','094001');
+- Backup prije: C:\Program Files\Microsoft SQL Server\MSSQL15.LUTRIJASQL\MSSQL\Backup\materijalno_fox_20261105_102038_20261117_095208.bak
+- Backup poslije: C:\Program Files\Microsoft SQL Server\MSSQL15.LUTRIJASQL\MSSQL\Backup\materijalno_fox_20261105_102038_20261117_102615.bak
+- Oba SQL backupa su COPY_ONLY sa CHECKSUM i uspješnim RESTORE VERIFYONLY. Detaljni nalazi i kopije izvornog koda/binarnih datoteka: artifacts/MaterialIdentifiers_20261117_095205.
+
+17.11.2026. - Zaštita nedovršenog unosa u Prometu
+- Obuhvaćeni su Ulaz materijala, Izlaz materijala, Međuskladišnica i Povrat materijala.
+- Nakon otvaranja novog dokumenta, Nove stavke ili Slij. stavke glavni meni ne otvara drugi ekran dok se aktivni unos uspješno ne snimi ili otkaže preko Odustani.
+- Poruka: Molimo unesite sva obavezna polja i kliknite SNIMI ili odustanite od unosa klikom na ODUSTANI prije otvaranja druge opcije iz menija.
+- Popunjena polja sama po sebi ne oslobađaju meni. Ako Snimi vrati grešku/obavezno polje nedostaje, unos ostaje zaštićen.
+- Klik na drugi ekran ne mijenja aktivni unos, naslov ni označenu opciju menija. Provjera se izvršava prije kreiranja drugog ViewModela.
+- Sačuvana stavka oslobađa meni i kada je tekući dokument još otvoren za dodavanje sljedeće stavke. Klik Slij. stavka ponovo uključuje zaštitu.
+- Provjere: 548 uspješnih provjera, četiri Promet ViewModela i svih 31 komanda lijevog menija, kao i stvarni WPF Click handler/naslov/oznaka. SQL/Oracle nisu korišteni u testovima; testni proces nema aktivne konekcije.
+- Izmjena kompajlirana i postavljena u Debug, artifacts/FoxApp i artifacts/PrometTest; konfiguracije nepromijenjene. Originalna otvorena aplikacija zatvorena je u pregledu Povrata, bez aktivnog Snimi/Odustani unosa.
+- Za ručnu provjeru: Nova kalkulacija/Novo zaduženje/Nova međuskladišnica/Novi povrat -> klik Dnevnik ili Šifarnik materijala -> mora ostati isti promet uz upozorenje. Snimi sa nedostajućim poljima ne smije osloboditi meni. Nakon uspješnog Snimi ili potvrđenog Odustani meni ponovo radi. Ponoviti za Nova stavka i Slij. stavka.
+- Pokrenuti ponovo Pokreni Materijalno.cmd ili F5. Backup izvornog koda/binarnih datoteka i zapis provjera: artifacts/PrometNavigation_20261117_131532.
+
+17.11.2026. - Visual Studio ne prepoznaje novu zaštitu menija
+- Zamijenjen Services\*.cs u Materijalno.ViewModel.csproj pojedinačnim Compile unosima za četiri servisne datoteke, uključujući Services\PrometNavigationGuard.cs. IActivePrometEntry i PrometNavigationGuard nalaze se u toj datoteci.
+- Potpuni Rebuild rješenja uspješan: 0 grešaka. Prošlo ponovo svih 548 provjera zaštite menija. Izvršne datoteke usklađene u Debug, artifacts/FoxApp i artifacts/PrometTest.
+- Ako Visual Studio prikaže File Modification Detected, izabrati Reload All; zatim Build > Rebuild Solution i F5. Nisu potrebne nove reference ni NuGet paketi.
+
+17.11.2026. - Fokus na skladište pri novom prometu
+- Novo zaduženje (Izlaz), Nova međuskladišnica i Novi povrat nakon uspješnog otvaranja dokumenta postavljaju fokus na TextBox OpBroj za kljnaz/izvorno skladište.
+- Fokus se postavlja nakon osvježavanja prikaza; postojeći sadržaj polja je označen radi lakšeg unosa. Događaj nije vezan za Nova stavka/Slij. stavka, koje zadržavaju fokus na šifri materijala.
+- QA i završni Debug build uspješni. Izmjena postavljena u artifacts/FoxApp i artifacts/PrometTest, uz backup prethodnih datoteka i nepromijenjene konfiguracije. Nisu kreirani probni poslovni unosi niti mijenjani podaci u bazama.
+- Pokrenuti aplikaciju ponovo ili F5. Nakon svakog od tri navedena dugmeta unos tastaturom treba odmah ići u Skladište.
+
+17.11.2026. - Količina u Ulazu, Izlazu i Povratu
+- Novi dokument, Nova stavka i Slij. stavka počinju količinom 0, prikazanom kao 0,00.
+- Dolazak fokusa tastaturom ili prvi klik miša označava cijelu količinu za direktno prepisivanje. Naredni klik u već aktivnom polju dopušta uobičajeno postavljanje kursora.
+- Enter potvrđuje numerički unos i prikazuje dvije decimale: 12 -> 12,00; 12,5 -> 12,50; 1000 -> 1.000,00. Neispravan tekst ne mijenja količinu niti pomjera fokus.
+- Na Ulazu Enter i dalje vodi na Fakturnu vrijednost; na Izlazu/Povratu na Snimi. Postojeći LostFocus obračun cijene je zadržan.
+- QuantityInput.cs izričito je uključen u UI projekat. Ako Visual Studio zatraži osvježavanje projekta, izabrati Reload All.
+- QA i završni build uspješni. Prošla 51 provjera na stvarnim WPF kontrolama sa izoliranim DataContextom, bez SQL/Oracle konekcija ili poslovnih unosa.
+- Izmjena postavljena u Debug, artifacts/FoxApp i artifacts/PrometTest; konfiguracije nepromijenjene. Restartovati aplikaciju/F5.
+
+17.11.2026. - Ulaz: osvježavanje naziva komitenta nakon unosa šifre
+- Napuštanje Šifre komitenta (Enter/Tab ili klik u drugo polje) prvo potvrđuje tekst u CurrentItemMat.Analst, pa osvježava naziv iz već učitanog spiska komitenata.
+- Ne učitava se ponovo kalkulacija niti zamjenjuje trenutna stavka. Ostala unesena polja ostaju sačuvana u aktivnom unosu.
+- Prazna ili nepoznata šifra briše prethodni naziv. Pri traženju se zanemaruju razmaci na krajevima šifre, uz čuvanje vodećih nula u samoj šifri.
+- Prošlo 10 provjera stvarnih WPF bindinga i LostKeyboardFocus handlera sa izoliranim spiskom komitenata: promjena komitenta, vodeće nule, nepoznata/prazna šifra i nepromijenjena ostala polja. Test nije pristupao SQL/Oracle bazama.
+- QA i završni Debug build uspješni. Datoteke postavljene u Debug, artifacts/FoxApp i artifacts/PrometTest; konfiguracije nepromijenjene. Pokrenuti aplikaciju ponovo/F5.
+
+18.11.2026. - Početno stanje prvi put: Konto3, NC i ukupna vrijednost
+- Referenca je originalna Fox forma unpoc.scx/sct (čitana kao datoteka, bez pokretanja Foxa).
+- Naziv Konto2 na formi prikazuje mater.konto1, a naziv Konto3 prikazuje mater.konto2. Tabela materijalnog prometa nema novu kolonu konto3. U trenutnom Fox i SQL šifarniku svih 175 materijala ima prazno konto2, pa Konto3 treba ostati prazan. Ispravljeno je povezivanje prema šifri materijala i obavještavanje UI-a; pri snimanju P prenosi se materijal.konto2 umjesto prisilnog brisanja.
+- Promjena šifre materijala ili skladišta potvrđuje unesenu vrijednost prije lookup-a. NC se osvježava iz prvog snimljenog ulaza U za isti materijal/skladište, u redoslijedu Fox zapisa, za odgovarajuću knjigovodstvenu godinu. Ako ulaza nema, stara NC i vrijednost se brišu; treba unijeti poznatu početnu cijenu. Ponovni izlazak iz nepromijenjene šifre ne prepisuje ručno unesenu NC.
+- Vrijednost stavke = količina × NC; NC se čuva na 9 decimala, vrijednost zaokružuje na 2 decimale kao pri snimanju. Promjena količine ili NC preračunava i vrijednost i zbir.
+- Ukupna vrijednost je zbir početnih stanja P odabranog skladišta i godine, uz tekuću stavku uračunatu tačno jednom. Pri izmjeni se zamjenjuje stara vrijednost odabranog reda; pri unosu se prikazuje prethodni zbir + tekuća nesnimljena stavka. Tuđi nacrti i drugi prometi nisu uključeni. Ponovljena validacija NC ne sabira isti iznos više puta.
+- Fox pri ulasku računa SUM vrijed FOR kljnaz=m.kljnaz AND status='P', a u Valid NC dodaje iznos stavke u avrijed. Nova aplikacija ponovo računa isti zbir da izbjegne višestruko dodavanje iste stavke pri ponovnom izlasku iz NC.
+- Nezavisno poređenje postojećih zbirova sa Fox tabelom potvrdilo je identične iznose u svih 11 skladišta sa početnim stanjem; npr. 1001 = 20.111,04, 1000 = 1.494.905,22.
+- Prošlo je 219 provjera: stvarni WPF bindingi i događaji, promjena NC, oba konta, korekcija/nova stavka/ponovljeni preračun, svi materijali i skladišta, 10 nezavisnih poređenja prve uvozne cijene sa Fox zapisom. SQL provjere su bile read-only, bez stvarnog poslovnog Snimi ili Oracle poziva. Hash prije/poslije potvrdio je nepromijenjene mat, tabela_materijala, nalmat i document_counter, uključujući row_version.
+- Hash svih 61 originalnih Fox datoteka podataka i četiri datoteke pregledanih formi ostao je nepromijenjen. Backup izvornog koda/binarnih datoteka i detaljni nalazi: artifacts/InitialStock_20261118_100928.
+- Nova datoteka InitialStockRules.cs izričito je uključena u Model projekat. Ako Visual Studio zatraži osvježavanje projekta, izabrati Reload All. Konfiguracije baze/Oracle postavke nisu mijenjane.
+- Nakon zatvaranja aplikacije završen i Debug build cijelog rješenja sa 0 grešaka. Debug, artifacts/FoxApp i artifacts/PrometTest imaju usklađene izvršne datoteke. Može se pokrenuti preko F5 ili Pokreni Materijalno.cmd.
+
+18.11.2026. - Stvarno snimanje tri početna stanja i završno čišćenje
+- Test izvršen u postojećoj bazi materijalno_fox_20261105_102038, kroz stvarne WPF kontrole i ViewModel komande Novo skl., Slij. stavka i Snimi. Prije testa kreiran i verificiran SQL backup; Fox tabele samo kopirane/čitane.
+- Odabrani su postojeći materijali 25, 163 i 094001 u skladištu 1000 koji imaju ulaznu cijenu, ali nisu imali početno stanje.
+- Prvi unos: 25, količina 11, NC 3,147300000, vrijednost 34,62; ukupno skladište poslije Snimi 1.494.939,84.
+- Drugi unos: 163, količina 7, NC 2,831400000, vrijednost 19,82; ukupno poslije Snimi 1.494.959,66.
+- Treći unos: 094001, količina 13, NC 0,154847730, vrijednost 2,01; ukupno poslije Snimi 1.494.961,67.
+- Početni zbir je bio 1.494.905,22; tri probna unosa dodala su 56,45. Sva tri NC automatski preuzeta i jednaka prvom odgovarajućem Fox U zapisu. Vrijednosti nezavisno izračunate kao količina × Fox NC, zaokruženo na dvije decimale.
+- Svaki snimljeni red učitan iz zasebnog EF konteksta: NC, količina, vrijednost, oba konta, datum 01.01.2026, status P, IsDraft=false i FoxRecno=NULL provjereni. Ponovno otvaranje stranice zadržalo je isti zbir. Duplo početno stanje odbijeno.
+- Prošlo 48 provjera. Probni redovi ID 4155, 4156 i 4157 potom uklonjeni po tačnom ID + LineToken; nisu ostavljeni u bazi. Hash svih postojećih mat/inv/master/veza/dokumenata/nalmat/finansijskih evidencija i poslovnih brojača identičan prije i poslije čišćenja. Tehnički SQL identity i globalni rowversion brojači prirodno napreduju pri stvarnim probnim upisima; nisu resetovani.
+- Nije kreirana nova baza. Nisu formirani finansijski nalozi niti pokretan finansijski izvoz. Originalne Fox datoteke ostale nepromijenjene. Test je koristio normalni konstruktor stranice, koji može čitati spisak komitenata preko postojećeg linked servera.
+- Dokazi i backup putanja: artifacts/InitialStockPosting_20261118_112150 (plan.json, saved_results.json, posting_checks.log, cleanup.json, result.json, hashes_before.json i hashes_after.json).
+
+18.11.2026. - Početno stanje prvi put: stvarni test Izmjena, Snimi, Odustani i Brisanje
+- Fox unpoc.scx: Izmjena uključuje uređivanje i fokus na količinu; tek Snimi radi GATHER. Odustani ponovo učitava postojeći zapis. Brisanje uz potvrdu briše tekući red i prelazi na sljedeći/prethodni preživjeli red.
+- Ispravljena nova aplikacija: Izmjena sada otvara odvojenu nesnimljenu kopiju; količina/NC su u pregledu read-only, a u izmjeni dostupni. Snimi ažurira isti red. Odustani vraća SQL podatke i ne briše snimljenu stavku. Kod novog unosa Odustani briše samo vlastiti draft. Poslije Snimi Odustani je nedostupan dok se ne otvori novi unos/izmjena.
+- Aktivni unos/izmjena početnog stanja sada koristi i zajedničku zaštitu navigacije glavnog menija. Nakon brisanja lista se ponovo učita, obrisani red nestane, NC/naziv/konta/zbir pripadaju novoizabranom redu. Redoslijed skladište + šifra usklađen je sa Fox Kljnazi indeksom. Ako se pređe u drugo skladište, zbir prikazuje to novo skladište.
+- Napomena o računu: Fox NC Valid koristi avrijed=avrijed+m.vrijed, što pri ponovljenoj validaciji može ponovo dodati isti iznos. Nova aplikacija provjerava stvarni zbir: stari zbir - stara vrijednost + nova vrijednost. Postojeće spremljene vrijednosti i Fox formula količina × NC ostaju referenca; ne prepisuje se greška dvostrukog sabiranja.
+- Stvarni test u postojećoj bazi, tri probna P reda u skladištu 1000: 25, 163 i 094001. Nakon početnog snimanja zbir 1.494.961,67.
+- Izmjena 25: količina 11, NC 4,25, vrijednost 46,75; zbir 1.494.973,80.
+- Izmjena 163: količina 9, NC 2,8314, vrijednost 25,48; zbir 1.494.979,46.
+- Izmjena 094001: količina 20, NC 0,20, vrijednost 4,00; zbir 1.494.981,45.
+- Poslije ponovnog otvaranja potvrđeni NC i zbir. Odustajanje od probne NC 999 vratilo je staru NC i zbir bez SQL izmjene. Količina 0 odbijena, zapis ostao nepromijenjen, a Odustani je vratio prikaz.
+- Brisanje 094001: zbir skladišta 1000 = 1.494.977,45; brisanje 163 = 1.494.951,97; brisanje 25 = početnih 1.494.905,22. Nakon posljednjeg brisanja odabran je prvi sljedeći red skladišta 1001, pa UI prikazuje njegovu NC i zbir, kao Fox prelazak na sljedeći zapis.
+- Prošlo 67 provjera stvarnih upisa/izmjena/brisanja i 219 read-only regresionih provjera. Testovi su koristili stvarne WPF bindinge i zajedničke aplikacijske metode koje komande pozivaju nakon potvrde. Test brisanja pozivao je istu metodu poslije potvrde direktno; nije automatizirano potvrđivanje brisanja korisničkih redova.
+- Svi probni redovi (4159,4160,4161 i novi otkazani draft 4162) uklonjeni kroz testirane metode; završni cleanup nije morao ukloniti dodatne redove. Hash svih devet praćenih operativnih/finansijskih tabela i poslovnih brojača identičan prije/poslije. Tehnički identity/globalni rowversion brojači prirodno napreduju; nisu resetovani.
+- Originalni Fox podaci i forma nepromijenjeni (61 datoteka + 2 datoteke forme). Nije kreirana nova baza, nisu formirani finansijski nalozi. Postavke SQL/Oracle konekcija sačuvane. Detalji/backup: artifacts/InitialStockEditDelete_20261118_113829.
+- Završni Debug build prošao sa 0 grešaka. Ispravka postavljena u Debug, artifacts/FoxApp i artifacts/PrometTest. Pokrenuti aplikaciju ponovo ili F5.
+
+19.11.2026. - Svi Nalozi za finansije: stvarni SQL i Oracle TESTPDB prenosi
+- Potvrđen stvarni Oracle CON_NAME=TESTPDB, CURRENT_SCHEMA=IBS, servis TESTPDB.LUTRIJABIH.BA. SQL baza ostaje materijalno_fox_20261105_102038. Nije kreirana nova baza.
+- Ulaz u centralni magacin: kalkulacija 10-36, aktivnost 10, broj naloga/BROJNAL 0001, datum 17.11.2026, Oracle NALOG 10780462, 12 stavki, D=P=82,00.
+- Zaduženje prodavnice: 61-241, aktivnost 61, BROJNAL 0401, datum 31.10.2026, Oracle NALOG 10780463, 14 stavki, D=P=5.504,99.
+- Povrat u skladište: 61-247, aktivnost 61, BROJNAL 0402, datum 17.11.2026, Oracle NALOG 10780464, 2 stavke, D=P=-5,95. Negativni iznosi su storno po Fox pravilima.
+- Međuskladišnica: M-204, aktivnost 61, BROJNAL 0403, datum 19.11.2026, Oracle NALOG 10780465, 2 stavke, D=P=0,28.
+- Kontrolni povratni prenos: M-205, aktivnost 61, BROJNAL 0404, datum 19.11.2026, Oracle NALOG 10780466, 2 stavke, D=P=0,28.
+- Sve postojeće međuskladišnice već su imale uvezene naloge. Zato su normalnom aplikacijskom komandom sačuvani M-204 (1 kom materijala 087001, 1001 -> 1002) i M-205 (povrat istog komada 1002 -> 1001). Oba prenosa vrijednosti 0,28 tačno poništavaju promjenu zaliha; svi saldi količine/vrijednosti identični su prije/poslije. Brojevi M-198 do M-203 nisu ponovo korišteni jer ih je postojeći brojač već rezervisao.
+- Pet naloga ostavljeno je u SQL financial_batch/nalmat/financial_export_log i TESTPDB INTERFACE_NALOG/INTERFACE_STAVKE radi dalje provjere; svi imaju SQL State=Sent. Ukupno 5 Oracle zaglavlja i 32 stavke. Oracle NALOG automatski generisan i isti u zaglavlju i njegovim stavkama.
+- Stvarni PrepareLocal za svaki od četiri ViewModela, zatim stvarni Export kroz postojeći OracleFinancialGateway. Potvrđeni BROJNAL sa vodećim nulama, aktivnost, datumi, konta, opisi, komitenti, MJT, AUTOR=MAT, redni brojevi, iznosi i uravnoteženost. Ponovljen Prepare/Export zadržao isti batch i nije dodao zaglavlje, stavke ni drugi success log; attempt_count=1.
+- Prošlo 225 provjera stvarnog SQL/Oracle toka. Nezavisni Python preračun prema Fox formama potvrdio 5 dokumenata, 32 stavke i 736 lokalnih/Oracle polja. Originalni Fox Ulaz nalogweb formira lokalne stavke; direktni Oracle prenos Ulaza u novoj aplikaciji je proširenje izričito traženo ovim testom. I/V/M Oracle mapiranje upoređeno sa njihovim Fox web formama.
+- Nađena i ispravljena razlika: nalogmweb upisuje MJT='00000', a nova aplikacija slala je NULL. Budući M prenosi i nova dva testna naloga koriste 00000. Raniji Oracle nalog 0393 nije mijenjan.
+- Provjereno učitavanje svih novih stavki u Printanje naloga i renderovana prva stranica svakog RDLC izvještaja. Izvještaji koriste nove brojeve naloga i odgovarajuće SQL stavke; papirna štampa nije pokretana.
+- Svi raniji mat/nalmat zapisi i master/veze ostali nepromijenjeni. Brojači sada FIN_10=1, FIN_61=404, PROMET_M=205. To su stvarno rezervisani poslovni brojevi novih testnih dokumenata i naloga.
+- Fox nije pokretan niti mijenjan; svih 18 pregledanih izvornih datoteka ima nepromijenjen hash. Produkcijski Oracle nije korišten. Postojeće konfiguracije SQL/Oracle i OracleExportEnabled=true sačuvane su bez izmjena.
+- Verificirani COPY_ONLY/CHECKSUM SQL backup prije/poslije u backup_before.json i backup_after.json. Dokazi, rezultati, SELECT upiti i slike izvještaja: artifacts/FinancialAll_20261119_093924.
+- Jedina aplikacijska izmjena je MJT mapiranje M naloga. Kompajlirana sa 0 grešaka i postavljena u Debug, artifacts/FoxApp i artifacts/PrometTest. Pokrenuti ponovo/F5.
