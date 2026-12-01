@@ -717,6 +717,8 @@ namespace Materijalno.ViewModel
 
         private bool ValidacijaSpasi()
         {
+            if (CurrentItemMat == null) return false;
+            CurrentItemMat.Datnar = CurrentItemMat.Datun?.Date;
             var property = typeof(Mat).GetProperties();
             bool allNull = property.All(prop => prop.GetValue(CurrentItemMat) == null);
 
@@ -763,6 +765,7 @@ namespace Materijalno.ViewModel
             var posting = new MaterialPostingService();
             int year = posting.ActiveYear();
             var draft = MaterialPostingService.CreateTransferDraft();
+            draft.Datnar = draft.Datun;
             draft.BookYear = year; draft.Redbr = 1;
             draft.Brfak = posting.ReserveDocumentNumber("M", year);
             using (var db = new materijalno_knjigovodstvoContext())
@@ -793,7 +796,7 @@ namespace Materijalno.ViewModel
                     .Max(m => m.Redbr) ?? 0;
                 var next = MaterialPostingService.CreateTransferDraft();
                 next.BookYear = previous.BookYear; next.Kljnaz = source; next.Kljnaz1 = destination;
-                next.Datun = previous.Datun; next.Datnar = previous.Datnar; next.Brdok = previous.Brdok; next.Brfak = previous.Brfak;
+                next.Datun = previous.Datun; next.Datnar = next.Datun; next.Brdok = previous.Brdok; next.Brfak = previous.Brfak;
                 next.Ourst = previous.Ourst ?? 0; next.Mjtst = previous.Mjtst ?? 0;
                 next.Redbr = last + 1;
                 db.Mat.Add(next); db.SaveChanges();

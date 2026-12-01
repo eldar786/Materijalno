@@ -21,6 +21,7 @@ public static class PrometAfterOpeningChecks
     static string work; static int checks; static Fx fox;
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
     static readonly List<object> cases = new List<object>();
+    static bool imvOnly;
     static string Cs => DatabaseConfiguration.MaterialConnectionString;
     static void Check(bool ok, string message) { if (!ok) throw new Exception(message); checks++; }
     static void Save(string file, object value) => File.WriteAllText(Path.Combine(work, file), new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(value), new UTF8Encoding(false));
@@ -99,6 +100,11 @@ public static class PrometAfterOpeningChecks
             return new StockBalance { Quantity = Eval("ROUND(f_qty,2)"), Value = Eval("ROUND(f_value,2)") };
         }
         public decimal Price(StockBalance stock) => stock.Quantity > 0 && stock.Value > 0 ? Eval("ROUND(" + N(stock.Value) + "/" + N(stock.Quantity) + ",9)") : 0;
+        public decimal Price(string code, int warehouse)
+        {
+            Balance(code, warehouse);
+            return (bool)app.Eval("f_qty>0 AND f_value>0") ? Eval("ROUND(f_value/f_qty,9)") : 0;
+        }
         public decimal Value(decimal quantity, decimal nc) => Eval("ROUND(" + N(quantity) + "*" + N(nc) + ",2)");
         public decimal Receipt(decimal invoice, decimal customs, decimal tax, decimal other, decimal freight, decimal quantity) => Eval("ROUND((" + N(invoice) + "+" + N(customs) + "+" + N(tax) + "+" + N(other) + "+" + N(freight) + ")/" + N(quantity) + ",9)");
         public decimal? ReturnPrice(string code, int warehouse)
@@ -122,7 +128,7 @@ public static class PrometAfterOpeningChecks
     {
         var expected = fox.Balance(code, warehouse); var actual = service.Balance(code, warehouse);
         Check(expected.Quantity == actual.Quantity && expected.Value == actual.Value, "Fox/SQL signed balance " + warehouse + "/" + code);
-        if (actual.Quantity > 0 && actual.Value > 0) Check(fox.Price(expected) == actual.UnitCost, "Fox/SQL weighted NC " + warehouse + "/" + code);
+        if (actual.Quantity > 0 && actual.Value > 0) Check(fox.Price(code, warehouse) == actual.UnitCost, "Fox/SQL weighted NC " + warehouse + "/" + code);
     }
     static void Result(string status, Mat row, decimal expectedNC, decimal expectedValue)
     {
@@ -140,13 +146,13 @@ public static class PrometAfterOpeningChecks
     }
     static Mat Issue(DbConnection c, DbTransaction tx, MaterialPostingService service, string code, int warehouse, decimal quantity, int day)
     {
-        var balance = fox.Balance(code, warehouse); decimal expectedNC = fox.Price(balance), expectedValue = -fox.Value(quantity, expectedNC);
+        var balance = fox.Balance(code, warehouse); decimal expectedNC = fox.Price(code, warehouse), expectedValue = -fox.Value(quantity, expectedNC);
         var row = service.Save(New(service, "I", code, warehouse, quantity, day)); row = Row(c, tx, row.Id); Result("I", row, expectedNC, expectedValue);
         Check(row.Kolic == -quantity, "Issue saved with negative quantity"); fox.Add(row, -quantity, expectedNC, expectedValue); CheckBalance(service, code, warehouse); return row;
     }
     static Mat Transfer(DbConnection c, DbTransaction tx, MaterialPostingService service, string code, int from, int to, decimal quantity, int day)
     {
-        var balance = fox.Balance(code, from); decimal expectedNC = fox.Price(balance), expectedValue = fox.Value(quantity, expectedNC);
+        var balance = fox.Balance(code, from); decimal expectedNC = fox.Price(code, from), expectedValue = fox.Value(quantity, expectedNC);
         var input = New(service, "M", code, from, quantity, day); input.Kljnaz1 = to;
         var saved = service.SaveTransfer(input);
         using (var db = Factory(c, tx)()) {
@@ -169,25 +175,28 @@ public static class PrometAfterOpeningChecks
         foreach (string code in new[] { "13", "2", "087001" }) {
             var input = new Mat { Ident = code, Kljnaz = 1000, Kolic = 37, Fvrijed = "123.45", Cartro = "3.45", Zavtro = "2.34", Porppp = 17.23m, Trospe = 1.11m };
             // Invoke the calculation alone; this avoids the unrelated partner/Oracle lookup in the receipt screen constructor.
-            var receipt = (UlazMaterijalaViewModel)FormatterServices.GetUninitializedObject(typeof(UlazMaterijalaViewModel)); receipt.CurrentItemMat = input; receipt.NabavnaCijena();
-            Check(input.Nc == fox.Receipt(123.45m, 3.45m, 17.23m, 2.34m, 1.11m, 37) && input.Vrijed == 147.58m, "Receipt preview matches Fox " + code);
-            var source = new MaterialPostingService().Balance(code, 1000); decimal nc = fox.Price(source);
-            var issue = new IzlazMaterijalaViewModel { CurrentItemMat = new Mat { Ident = code, Kljnaz = 1000, Kolic = 3 } }; issue.NabavnaCijena();
+            if (!imvOnly) {
+                var receipt = (UlazMaterijalaViewModel)FormatterServices.GetUninitializedObject(typeof(UlazMaterijalaViewModel)); receipt.CurrentItemMat = input; receipt.NabavnaCijena();
+                Check(input.Nc == fox.Receipt(123.45m, 3.45m, 17.23m, 2.34m, 1.11m, 37) && input.Vrijed == 147.58m, "Receipt preview matches Fox " + code);
+            }
+            var source = new MaterialPostingService().Balance(code, 1000); decimal nc = fox.Price(code, 1000);
+            var issue = (IzlazMaterijalaViewModel)FormatterServices.GetUninitializedObject(typeof(IzlazMaterijalaViewModel)); issue.CurrentItemMat = new Mat { Ident = code, Kljnaz = 1000, Kolic = 3 }; issue.NabavnaCijena();
             Check(issue.CurrentItemMat.Nc == nc && issue.CurrentItemMat.Vrijed == -fox.Value(3, nc), "Issue preview matches Fox " + code);
-            var transfer = new MedjuskladisnicaViewModel { CurrentItemMat = new Mat { Ident = code, Kljnaz = 1000, Kljnaz1 = 1001, Kolic = 3 } }; transfer.NabavnaCijena();
+            var transfer = (MedjuskladisnicaViewModel)FormatterServices.GetUninitializedObject(typeof(MedjuskladisnicaViewModel)); transfer.CurrentItemMat = new Mat { Ident = code, Kljnaz = 1000, Kljnaz1 = 1001, Kolic = 3 }; transfer.NabavnaCijena();
             Check(transfer.CurrentItemMat.Nc == nc && transfer.CurrentItemMat.Vrijed == fox.Value(3, nc), "Transfer preview matches Fox " + code);
-            var returned = new PovratMaterijalaViewModel { CurrentItemMat = new Mat { Ident = code, Kljnaz = 1000, Kolic = 3 } }; returned.NabavnaCijena();
+            var returned = (PovratMaterijalaViewModel)FormatterServices.GetUninitializedObject(typeof(PovratMaterijalaViewModel)); returned.CurrentItemMat = new Mat { Ident = code, Kljnaz = 1000, Kolic = 3 }; returned.NabavnaCijena();
             var last = new MaterialPostingService().ReturnPrice(code, 1000);
             Check(returned.CurrentItemMat.Nc == last && returned.CurrentItemMat.Vrijed == fox.Value(3, last.Value), "Return preview matches Fox " + code);
         }
     }
     [STAThread] public static int Main(string[] args)
     {
-        work = args[0]; bool passed = false; string error = null; Dictionary<string, string> before = null;
+        work = args[0]; imvOnly = args.Contains("imv-only"); bool passed = false; string error = null; Dictionary<string, string> before = null;
         try {
             Check(Process.GetProcessesByName("Materijalno.UI").Length == 0, "User application closed");
             var target = new System.Data.SqlClient.SqlConnectionStringBuilder(Cs);
             Check(target.DataSource == "192.168.1.213" && target.InitialCatalog == "materijalno_fox_20261105_102038", "Current database only");
+            Check(!DatabaseConfiguration.OracleExportEnabled, "Oracle export disabled in this test process");
             before = Hashes(); Save("hashes_before.json", before);
             using (fox = new Fx()) {
                 using (var db = new materijalno_knjigovodstvoContext()) {
@@ -196,11 +205,11 @@ public static class PrometAfterOpeningChecks
                 if (args.Length < 2 || args[1] != "edge-only") {
                 UiPreviews();
                 foreach (string code in new[] { "13", "2", "087001" }) Scenario("U_I_M_V_sequence_" + code, (c, tx, service) => {
-                    Receipt(c, tx, service, code, 37, 123.45m, 1);
+                    if (!imvOnly) Receipt(c, tx, service, code, 37, 123.45m, 1);
                     var firstIssue = Issue(c, tx, service, code, 1000, 13, 2);
                     var firstTransfer = Transfer(c, tx, service, code, 1000, 1001, 7, 3);
                     Return(c, tx, service, code, 1000, 5, 4);
-                    Receipt(c, tx, service, code, 23, 89.12m, 5);
+                    if (!imvOnly) Receipt(c, tx, service, code, 23, 89.12m, 5);
                     var stable = Row(c, tx, firstTransfer.Id); var resaved = service.SaveTransfer(stable); var reloaded = Row(c, tx, resaved.Id);
                     Check(stable.Nc == reloaded.Nc && stable.Vrijed == reloaded.Vrijed, "Unchanged transfer keeps its historical NC/value after later receipt");
                     stable = Row(c, tx, firstIssue.Id); reloaded = service.Save(stable);
@@ -212,9 +221,23 @@ public static class PrometAfterOpeningChecks
                 Scenario("all_218_openings_full_issue_and_return", (c, tx, service) => {
                     foreach (var opening in Rows(c, tx).ToArray()) { Issue(c, tx, service, opening.Ident, opening.Kljnaz.Value, opening.Kolic.Value, 10); Return(c, tx, service, opening.Ident, opening.Kljnaz.Value, opening.Kolic.Value, 11); }
                 });
+                Scenario("all_218_openings_full_transfer", (c, tx, service) => {
+                    foreach (var opening in Rows(c, tx).ToArray()) {
+                        int warehouse = opening.Kljnaz.Value;
+                        int destination;
+                        using(var db=Factory(c,tx)()) destination=db.SifarnikMaterijalSkladisteKonto
+                            .Where(l=>l.Sifmat==opening.Ident && l.Sifskla.HasValue && l.Sifskla!=warehouse && l.Sifkonta.HasValue &&
+                                db.SifarnikSkladista.Any(w=>w.Kljnaz==l.Sifskla) && db.SifarnikKonta.Any(a=>a.Sifkonta==l.Sifkonta))
+                            .OrderBy(l=>l.Sifskla).Select(l=>l.Sifskla.Value).First();
+                        var stock=service.Balance(opening.Ident,warehouse);
+                        Check(stock.Quantity>0,"Full transfer has positive source stock");
+                        Transfer(c,tx,service,opening.Ident,warehouse,destination,stock.Quantity,12);
+                    }
+                });
                 Scenario("insufficient_and_zero_quantity", (c, tx, service) => {
+                    int initialRows=Convert.ToInt32(Read(c,tx,"SELECT COUNT(*) FROM dbo.mat").Rows[0][0]);
                     var stock = service.Balance("13", 1000); var original = Hashes(c, tx);
-                    foreach (string status in new[] { "U", "I", "M", "V" }) {
+                    foreach (string status in imvOnly ? new[] { "I", "M", "V" } : new[] { "U", "I", "M", "V" }) {
                         var input = New(service, status, "13", 1000, 0, 12); input.Fvrijed = "10"; input.Kljnaz1 = 1001;
                         bool rejected = false; try { service.Save(input); } catch (InvalidOperationException) { rejected = true; }
                         Check(rejected, "Zero quantity rejected for " + status);
@@ -224,7 +247,7 @@ public static class PrometAfterOpeningChecks
                         bool rejected = false; try { service.Save(input); } catch (InvalidOperationException e) { rejected = e.Message.Contains("zalihe"); }
                         Check(rejected, "Insufficient stock rejected for " + status);
                     }
-                    Check(Read(c, tx, "SELECT COUNT(*) FROM dbo.mat").Rows[0].Field<int>(0) == 218, "Rejected operations insert no rows");
+                    Check(Convert.ToInt32(Read(c, tx, "SELECT COUNT(*) FROM dbo.mat").Rows[0][0]) == initialRows, "Rejected operations insert no rows and retain technical placeholders");
                 });
                 }
                 Scenario("return_without_positive_reference_price", (c, tx, service) => {
@@ -233,12 +256,21 @@ public static class PrometAfterOpeningChecks
                     try { service.Save(input); } catch (InvalidOperationException) { rejected = true; }
                     Check(rejected, "Return with reference NC zero is rejected like Fox IF nacij>0");
                 });
+                Scenario("return_without_material_history", (c,tx,service) => {
+                    Execute(c,tx,"DELETE FROM dbo.mat WHERE ident='13' AND kljnaz=1000;");
+                    fox.Reset(Rows(c,tx));
+                    Check(!fox.ReturnPrice("13",1000).HasValue,"Native Fox cursor has no reference price");
+                    var input=New(service,"V","13",1000,1,15);bool rejected=false;
+                    try { service.Save(input); } catch(InvalidOperationException) { rejected=true; }
+                    Check(rejected,"Return without material history is rejected");
+                });
             }
             passed = true;
         } catch (Exception exception) { error = exception.ToString(); Console.WriteLine(error); }
         finally {
-            if (before != null) { var after = Hashes(); Save("hashes_after.json", after); if (!Same(before, after)) { error += "\nSQL data changed after rollback."; passed = false; } }
-            Save("cases.json", cases); Save("result.json", new { Passed = passed, Checks = checks, TestCases = cases.Count, EveryScenarioRolledBack = true, SqlBackupCreated = false, OracleUsed = false, Error = error });
+            bool unchanged=false;
+            if (before != null) { var after = Hashes(); Save("hashes_after.json", after); unchanged=Same(before,after); if (!unchanged) { error += "\nSQL data changed after rollback."; passed = false; } }
+            Save("cases.json", cases); Save("result.json", new { Passed = passed, Checks = checks, TestCases = cases.Count, Mode=imvOnly?"I_M_V":"U_I_M_V", AllOriginalSqlRowsUnchanged=unchanged, EveryScenarioRolledBack = true, SqlBackupCreated = false, OracleUsed = false, Error = error });
         }
         Console.WriteLine((passed ? "ALL PASSED " : "FAILED ") + checks + " checks; no test rows retained; no SQL backup."); return passed ? 0 : 1;
     }

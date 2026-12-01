@@ -853,31 +853,23 @@ namespace Materijalno.ViewModel
 
         private void Osvjezi()
         {
-            var dbContext = new materijalno_knjigovodstvoContext();
-
-            // Ident kolona
-
-            if (!string.IsNullOrWhiteSpace(CurrentItemMat.Ident) && !dbContext.TabelaMaterijala.Any(row => row.Ident == CurrentItemMat.Ident))
+            if (CurrentItemMat == null) return;
+            using (var dbContext = new materijalno_knjigovodstvoContext())
             {
-                System.Windows.MessageBox.Show("Materijal ne postoji!", "Upozorenje", MessageBoxButton.OK, MessageBoxImage.Information);
-                CurrentItemMat.Ident = null;
+                CurrentItemMat.Ident = MaterialIdentifier.Normalize(CurrentItemMat.Ident);
+                if (!string.IsNullOrWhiteSpace(CurrentItemMat.Ident) && !dbContext.TabelaMaterijala.Any(row => row.Ident == CurrentItemMat.Ident))
+                {
+                    System.Windows.MessageBox.Show("Materijal ne postoji!", "Upozorenje", MessageBoxButton.OK, MessageBoxImage.Information);
+                    CurrentItemMat.Ident = null;
+                }
+                // Refresh references without replacing the active draft/list.
+                UpdateCurrentItemData(dbContext);
             }
-
-
-
-            if (CurrentItemMat.Ident != null)
-            {
-                MatList = new ObservableCollection<Mat>(dbContext.Mat
-                               .Where(row => row.Kljnaz == 1000 && row.Status == "U")
-                               .OrderBy(row => row.Datun)
-                               .ToList());
-            }
-
-            UpdateCurrentItemData(dbContext);
         }
         private void BrojKalkulacije()
         {
-            if (CurrentItemMat != null) CurrentItemMat.Brfak = new MaterialPostingService().ReserveDocumentNumber("U", new MaterialPostingService().ActiveYear());
+            if (CurrentItemMat != null && CurrentItemMat.IsDraft && string.IsNullOrWhiteSpace(CurrentItemMat.Brfak))
+                CurrentItemMat.Brfak = new MaterialPostingService().ReserveDocumentNumber("U", new MaterialPostingService().ActiveYear());
         }
 
         // An event that will be raised to notify the view to open the PrintWindow
@@ -1513,7 +1505,8 @@ namespace Materijalno.ViewModel
         // Ova metoda radi update CurrentItem i CurrentItemTabMaterijala based on the current index
         private void UpdateCurrentItemData(materijalno_knjigovodstvoContext dbContext)
         {
-            if (MatList == null || MatList.Count == 0)
+            if (MatList == null) MatList = new ObservableCollection<Mat>();
+            if (MatList.Count == 0 && (CurrentItemMat == null || (!CurrentItemMat.IsDraft && !novaStavkaUToku)))
             {
                 CurrentIndex = 0; CurrentItemMat = new Mat(); return;
             }
@@ -1566,7 +1559,7 @@ namespace Materijalno.ViewModel
                         CurrentIndex = i;
 
                         // Ne mijenjaj objekt ako je već isti
-                        if (!ReferenceEquals(CurrentItemMat, MatList[i]))
+                        if (!ReferenceEquals(CurrentItemMat, MatList[i]) && !CurrentItemMat.IsDraft && !novaStavkaUToku)
                         {
                             CurrentItemMat = MatList[i];
                         }

@@ -278,7 +278,7 @@ namespace Materijalno.Model.Services
                         row.Ourst = input.Ourst; row.Mjtst = input.Mjtst;
                     }
                     NormalizeTransferDefaults(row);
-                    row.Status = "M"; row.Ident = input.Ident; row.Datun = input.Datun?.Date; row.Datnar = input.Datnar?.Date ?? input.Datun?.Date;
+                    row.Status = "M"; row.Ident = input.Ident; row.Datun = input.Datun?.Date; row.Datnar = row.Datun;
                     row.Brdok = input.Brdok; row.Brfak = input.Brfak; row.Redbr = input.Redbr ?? 1;
                     row.Nc = price; row.Konto1 = materialAccount; row.DocumentId = document.Id; row.TransferPairId = pairId;
                     row.BookYear = document.BookYear; row.IsDraft = false; row.IsArchived = false;

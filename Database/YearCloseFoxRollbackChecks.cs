@@ -1,17 +1,23 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Data;
 using System.Data.Common;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Runtime.Serialization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Web.Script.Serialization;
 using Materijalno.Import;
+using Materijalno.Model;
 using Materijalno.Model.EntityModels;
 using Materijalno.Model.Services;
+using Materijalno.ViewModel;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
@@ -55,7 +61,11 @@ public static class YearCloseFoxRollbackChecks
     static void CheckOriginalFoxFiles()
     {
         var manifest = Json.Deserialize<List<Dictionary<string, object>>>(File.ReadAllText(Path.Combine(work, "fox_source_manifest.json")));
-        foreach (var item in manifest) Check(Hash(File.ReadAllBytes((string)item["Source"])) == (string)item["SHA256"], "Original Fox source unchanged: " + item["File"]);
+        foreach (var item in manifest) {
+            using(var stream = new FileStream((string)item["Source"], FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            using(var sha = SHA256.Create())
+                Check(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "") == (string)item["SHA256"], "Original Fox source unchanged: " + item["File"]);
+        }
     }
     static object ConvertField(string value, string column, Type type)
     {
@@ -105,6 +115,18 @@ public static class YearCloseFoxRollbackChecks
             var actual = Read(c, tx, "SELECT " + string.Join(",", expected.Columns.Cast<DataColumn>().Select(col => "[" + col.ColumnName + "]")) + " FROM dbo.[" + expected.TableName + "] ORDER BY id");
             for (int i = 0; i < expected.Rows.Count; i++) foreach (DataColumn col in expected.Columns) Check(Equals(expected.Rows[i][col], actual.Rows[i][col.ColumnName]), "Staged DBF field " + expected.TableName + "." + col.ColumnName);
         }
+        // Replaying an older ledger in an already-used SQL year also needs
+        // that source's per-year BROJU/BROJI/BROJM state. forpoc itself does
+        // not reset these Fox counters. Never change financial/Oracle numbers.
+        int targetYear = sourceInv.Records.Where(r => !r.Deleted && !string.IsNullOrWhiteSpace(r.Values["DATUN"]))
+            .Max(r => DateTime.ParseExact(r.Values["DATUN"].Trim(), "yyyyMMdd", Invariant).Year);
+        foreach(var mapping in new[]{new[]{"broju","PROMET_U"},new[]{"broji","PROMET_IV"},new[]{"brojm","PROMET_M"}}) {
+            var table = DbfReader.Read(Path.Combine(source, mapping[0]+".dbf"));
+            var row = table.Records.Single(r => !r.Deleted &&
+                (int.Parse(r.Values["GODBRNA"].Trim(),Invariant)<100 ? int.Parse(r.Values["GODBRNA"].Trim(),Invariant)+2000 : int.Parse(r.Values["GODBRNA"].Trim(),Invariant)) == targetYear);
+            int last = int.Parse(row.Values["BRNAL"].Trim(),Invariant);
+            Execute(c,tx,"UPDATE dbo.document_counter SET last_number="+last+" WHERE name='"+mapping[1]+"' AND book_year="+targetYear+"; IF @@ROWCOUNT=0 INSERT dbo.document_counter(name,book_year,last_number) VALUES('"+mapping[1]+"',"+targetYear+","+last+");");
+        }
     }
     static Func<materijalno_knjigovodstvoContext> Factory(DbConnection connection, DbTransaction transaction, DbCommandInterceptor interceptor = null)
     {
@@ -139,15 +161,30 @@ public static class YearCloseFoxRollbackChecks
     static object Transfer(DbConnection c, DbTransaction tx, bool compareFox)
     {
         var expected = Business(c, tx, "inv"); var protectedBefore = Hashes(c, tx);
+        int oldPlaceholders = Convert.ToInt32(Read(c,tx,"SELECT COUNT(*) FROM dbo.mat WHERE redbr<=0 OR redbr IS NULL").Rows[0][0]);
+        int remainingInv = Convert.ToInt32(Read(c,tx,"SELECT COUNT(*) FROM dbo.inv WHERE redbr<=0 OR redbr IS NULL").Rows[0][0]);
+        int expectedPhysical = oldPlaceholders + Count(c,tx,"inv");
         int year = new YearCloseService(Factory(c, tx)).CloseFromInventory();
         var actual = Business(c, tx, "mat"); CompareInvCopy(expected, actual); if (compareFox) CompareActualFox(actual);
-        Check(Count(c, tx, "mat") == expected.Rows.Count, "Physical MAT contains only new opening rows; no old or archived rows");
-        Check(Count(c, tx, "inv") == 0, "Physical INV is empty, including old archived rows and placeholders");
+        Check(Count(c, tx, "mat") == expectedPhysical, "Physical MAT retains old placeholders and appends all INV rows like Fox");
+        Check(Count(c, tx, "inv") == remainingInv, "INV retains only its REDBR=0 technical rows like Fox");
+        if(compareFox) {
+            var physical = Read(c,tx,"SELECT "+string.Join(",",Fields.Select(n=>"["+n+"]"))+" FROM dbo.mat ORDER BY id");
+            var native = foxMat.Records.Where(r=>!r.Deleted).ToList();
+            Check(physical.Rows.Count==native.Count,"Full physical row count equals actual Fox form output");
+            for(int i=0;i<native.Count;i++)foreach(string field in Fields) {
+                string foxName=field=="kontosklad1"?"KONTOSKLA2":field.ToUpperInvariant();
+                object value=ConvertField(native[i].Values[foxName],field,physical.Columns[field].DataType)??DBNull.Value;
+                Check(Equals(value,physical.Rows[i][field]),"Physical Fox record/field, including placeholders: "+i+"/"+field);
+            }
+        }
         Check(Count(c, tx, "nalmat") == 0, "Physical NALMAT is empty");
         var protectedAfter = Hashes(c, tx); foreach (string name in Protected) Check(protectedBefore[name] == protectedAfter[name], "Protected metadata unchanged " + name);
         bool repeated = false; try { new YearCloseService(Factory(c, tx)).CloseFromInventory(); } catch (InvalidOperationException e) { repeated = e.Message.Contains("Već je formirano"); }
         Check(repeated && Same(protectedAfter, Hashes(c, tx)), "Repeated click cannot clear or duplicate new opening");
-        return new { Year = year, MatRows = actual.Rows.Count, InvRows = Count(c, tx, "inv"), NalmatRows = Count(c, tx, "nalmat"), Quantity = actual.AsEnumerable().Sum(r => (decimal)r["kolic"]), Value = actual.AsEnumerable().Sum(r => (decimal)r["vrijed"]) };
+        return new { Year = year, MatRows = Count(c,tx,"mat"), BusinessRows = actual.Rows.Count,
+            StatusPRows=Convert.ToInt32(Read(c,tx,"SELECT COUNT(*) FROM dbo.mat WHERE status='P'").Rows[0][0]),
+            InvRows = Count(c, tx, "inv"), NalmatRows = Count(c, tx, "nalmat"), Quantity = actual.AsEnumerable().Sum(r => (decimal)r["kolic"]), Value = actual.AsEnumerable().Sum(r => (decimal)r["vrijed"]) };
     }
     static void Run(string variant, bool apply)
     {
@@ -173,7 +210,78 @@ public static class YearCloseFoxRollbackChecks
         Save(variant + (apply ? "_applied.json" : "_rollback.json"), new { Passed = true, Applied = committed, Summary = summary, SqlBackupCreated = false });
         Console.WriteLine("PASS " + variant + (apply ? " COMMITTED" : " ROLLED BACK"));
     }
-    public static int Main(string[] args)
+    static object Invoke(object target,string name,params object[] args) => target.GetType().GetMethod(name,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(target,args);
+    static void CheckReceiptRefresh(Mat input,DbConnection c,DbTransaction tx)
+    {
+        var vm=(UlazMaterijalaViewModel)FormatterServices.GetUninitializedObject(typeof(UlazMaterijalaViewModel));
+        vm.MatList=new ObservableCollection<Mat>();
+        vm.StaraSifra_Ime_List=new List<Komitenti>{new Komitenti{STARA_SIFRA=input.Analst,IME="REFERENCE PARTNER"}};
+        vm.CurrentItemMat=input;
+        typeof(UlazMaterijalaViewModel).GetField("novaStavkaUToku",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(vm,true);
+        typeof(UlazMaterijalaViewModel).GetField("fakturaUToku",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(vm,true);
+        vm.OsvjeziCommand=new RelayCommand(()=>Invoke(vm,"Osvjezi"));
+        var properties=typeof(Mat).GetProperties().Where(p=>p.CanRead&&p.CanWrite).ToList();
+        var original=properties.ToDictionary(p=>p.Name,p=>p.GetValue(input));
+        // Exercise the real XAML lost-keyboard-focus handler with an empty U
+        // list, exactly the state immediately after opening balance creation.
+        var view=new Materijalno.UI.UlazMaterijala{DataContext=vm};
+        var ident=(System.Windows.Controls.TextBox)view.FindName("txtIdent");
+        ident.SetCurrentValue(System.Windows.Controls.TextBox.TextProperty,input.Ident);
+        var focus=new System.Windows.Input.KeyboardFocusChangedEventArgs(System.Windows.Input.Keyboard.PrimaryDevice,Environment.TickCount,ident,new System.Windows.Controls.TextBox());
+        Invoke(view,"Ident_LostKeyboardFocus",ident,focus);
+        Check(ReferenceEquals(vm.CurrentItemMat,input),"Ident refresh preserves the active receipt object with no saved U rows");
+        foreach(var property in properties)Check(Equals(original[property.Name],property.GetValue(input)),"Ident refresh preserves receipt field "+property.Name);
+        Check(vm.CurrentItemTabMaterijala!=null&&vm.CurrentItemTabMaterijala.Ident==input.Ident,"Material name refreshes after ident entry");
+        string counter=Convert.ToString(Read(c,tx,"SELECT last_number FROM dbo.document_counter WHERE name='PROMET_U' AND book_year=2026").Rows[0][0],Invariant);
+        for(int i=0;i<3;i++)Invoke(vm,"BrojKalkulacije");
+        Check(counter==Convert.ToString(Read(c,tx,"SELECT last_number FROM dbo.document_counter WHERE name='PROMET_U' AND book_year=2026").Rows[0][0],Invariant),"Repeated partner focus does not allocate another receipt number");
+        input.Ident="087001";Invoke(vm,"Osvjezi");Check(input.Ident=="087001","Receipt lookup preserves leading-zero material codes");
+        input.Ident=(string)original["Ident"];Invoke(vm,"Osvjezi");
+        vm.NabavnaCijena();
+    }
+    static void ReceiptReplay()
+    {
+        var before=Hashes();var results=new List<object>();dynamic native=null;
+        try {
+            native=Activator.CreateInstance(Type.GetTypeFromProgID("VisualFoxPro.Application.9"));native.Visible=false;native.DoCmd("SET RESOURCE OFF");
+            var references=Json.Deserialize<List<Dictionary<string,object>>>(File.ReadAllText(Path.Combine(work,"reference_receipts_2026.json")));
+            using(var root=new materijalno_knjigovodstvoContext()) {
+                var c=root.Database.GetDbConnection();c.Open();using(var tx=c.BeginTransaction(IsolationLevel.Serializable)) {
+                    try {
+                        Stage2025(c,tx);Transfer(c,tx,true);var service=new MaterialPostingService(Factory(c,tx));
+                        foreach(var sourceRow in references) {
+                            Func<string,string> s=k=>Convert.ToString(sourceRow[k],Invariant).Trim();
+                            Func<string,decimal> d=k=>string.IsNullOrWhiteSpace(s(k))?0:decimal.Parse(s(k),Invariant);
+                            int target=int.Parse(s("BRFAK").Substring(3),Invariant);string number;
+                            do{number=service.ReserveDocumentNumber("U",2026);}while(int.Parse(number.Substring(3),Invariant)<target);
+                            Check(number==s("BRFAK"),"Receipt number matches Fox, including its historical deleted-number gap");
+                            var input=new Mat{Status="U",Ident=s("IDENT"),Kljnaz=(int)d("KLJNAZ"),Brfak=number,Brdok=s("BRDOK"),Brnar=s("BRNAR"),Analst=s("ANALST"),
+                                Datun=DateTime.ParseExact(s("DATUN"),"yyyyMMdd",Invariant),Datnar=DateTime.ParseExact(s("DATNAR"),"yyyyMMdd",Invariant),Redbr=(int)d("REDBR"),
+                                Kolic=d("KOLIC"),Fcj=s("FCJ"),Fvrijed=s("FVRIJED"),Cartro=s("CARTRO"),Zavtro=s("ZAVTRO"),Porppp=d("PORPPP"),Trospe=d("TROSPE"),
+                                Ppp=s("PPP"),Tarifa=s("TARIFA"),Konto2=s("KONTO2"),Ourst=(int)d("OURST"),Mjtst=(int)d("MJTST")};
+                            CheckReceiptRefresh(input,c,tx);
+                            decimal total=d("FVRIJED")+d("CARTRO")+d("ZAVTRO")+d("PORPPP")+d("TROSPE");
+                            decimal expectedNc=Convert.ToDecimal(native.Eval("ROUND("+total.ToString(Invariant)+"/"+d("KOLIC").ToString(Invariant)+",9)"),Invariant);
+                            Check(expectedNc==d("NC")&&total==d("VRIJED"),"Original 2026 receipt NC/value agree with native Fox formula");
+                            var saved=service.Save(input);
+                            using(var db=Factory(c,tx)()) {
+                                var actual=db.Mat.AsNoTracking().Single(m=>m.Id==saved.Id);
+                                Check(actual.Nc==d("NC")&&actual.Vrijed==d("VRIJED")&&actual.Kolic==d("KOLIC"),"Saved receipt quantity/NC/value equal original Fox 2026");
+                                Check(actual.Analst==s("ANALST")&&actual.Brdok==s("BRDOK")&&actual.Brfak==s("BRFAK")&&actual.Datun==input.Datun&&actual.Datnar==input.Datnar,"Saved receipt headers and dates equal Fox 2026");
+                                var print=ReceiptPrintReport.Build(new[]{actual},db.TabelaMaterijala.AsNoTracking().ToList(),"REFERENCE","REFERENCE","");
+                                Check(print.Rows.Rows.Count==1&&print.Rows.Rows[0].Field<decimal>("Nc")==d("NC")&&print.Rows.Rows[0].Field<decimal>("Vrijed")==d("VRIJED"),"Receipt print dataset uses matching saved NC/value");
+                                results.Add(new{Document=actual.Brfak,actual.Ident,actual.Kolic,actual.Nc,actual.Vrijed,FoxNC=d("NC"),FoxValue=d("VRIJED")});
+                            }
+                        }
+                        Console.WriteLine("PASS replayed "+results.Count+" original 2026 receipts, ident/partner-focus regression and print datasets");
+                    }finally{tx.Rollback();}
+                }
+            }
+        }finally{if((object)native!=null){object app=(object)native;try{native.Quit();}finally{Marshal.FinalReleaseComObject(app);}}}
+        Check(Same(before,Hashes()),"Receipt replay leaves all SQL data and counters unchanged");
+        Save("receipt_replay.json",new{Passed=true,EveryWriteRolledBack=true,Documents=results,OracleUsed=false,SqlBackupCreated=false});
+    }
+    [STAThread] public static int Main(string[] args)
     {
         try {
             work = args[0]; source = args[1]; reference = args[2]; bool apply = args.Length == 4 && args[3] == "apply-physical-Fox-year-close";
@@ -184,7 +292,7 @@ public static class YearCloseFoxRollbackChecks
             if (apply) {
                 var proof = Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(Path.Combine(work, "physical_checks.json")));
                 Check((bool)proof["Passed"] && !(bool)proof["Applied"], "Passing mandatory rollback rehearsal"); Run("actual", true);
-            } else { Run("actual", false); Run("zero", false); Run("cleanup_failure", false); }
+            } else { Run("actual", false); Run("zero", false); Run("cleanup_failure", false); if(File.Exists(Path.Combine(work,"reference_receipts_2026.json")))ReceiptReplay(); }
             Save(apply ? "physical_apply_result.json" : "physical_checks.json", new { Passed = true, Applied = apply, Checks = checks, SqlBackupCreated = false, OracleUsed = false, OriginalFoxFilesUnchanged = true });
             Console.WriteLine("ALL PASSED " + checks + " checks; SQL backup not created; Oracle unused."); return 0;
         } catch (Exception e) { Console.WriteLine(e); return 1; }
