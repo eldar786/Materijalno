@@ -339,7 +339,7 @@
       <Line Name="Line2">
         <Top>1.42366cm</Top>
         <Height>0cm</Height>
-        <Width>23.566cm</Width>
+        <Width>22.336cm</Width>
         <ZIndex>1</ZIndex>
         <Style>
           <Border>
@@ -347,39 +347,6 @@
           </Border>
         </Style>
       </Line>
-      <Textbox Name="Textbox24">
-        <CanGrow>true</CanGrow>
-        <KeepTogether>true</KeepTogether>
-        <Paragraphs>
-          <Paragraph>
-            <TextRuns>
-              <TextRun>
-                <Value>=Fields!Datun.Value</Value>
-                <Style>
-                  <Format>dd.MM.yyyy</Format>
-                  <Language>bs-Latn-BA</Language>
-                </Style>
-              </TextRun>
-            </TextRuns>
-            <Style />
-          </Paragraph>
-        </Paragraphs>
-        <rd:DefaultName>Textbox24</rd:DefaultName>
-        <Top>0.71783cm</Top>
-        <Left>12.4146cm</Left>
-        <Height>0.6cm</Height>
-        <Width>2.5cm</Width>
-        <ZIndex>2</ZIndex>
-        <Style>
-          <Border>
-            <Style>None</Style>
-          </Border>
-          <PaddingLeft>2pt</PaddingLeft>
-          <PaddingRight>2pt</PaddingRight>
-          <PaddingTop>2pt</PaddingTop>
-          <PaddingBottom>2pt</PaddingBottom>
-        </Style>
-      </Textbox>
       <Textbox Name="Textbox25">
         <CanGrow>true</CanGrow>
         <KeepTogether>true</KeepTogether>
@@ -401,7 +368,7 @@
         <Left>15.39749cm</Left>
         <Height>0.6cm</Height>
         <Width>2.5cm</Width>
-        <ZIndex>3</ZIndex>
+        <ZIndex>2</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
@@ -431,7 +398,7 @@
         <Left>12.4146cm</Left>
         <Height>0.6cm</Height>
         <Width>1.37583cm</Width>
-        <ZIndex>4</ZIndex>
+        <ZIndex>3</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
@@ -461,7 +428,7 @@
         <Left>15.39749cm</Left>
         <Height>0.6cm</Height>
         <Width>2.8175cm</Width>
-        <ZIndex>5</ZIndex>
+        <ZIndex>4</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
@@ -475,8 +442,8 @@
       <Line Name="Line3">
         <Top>2.46063cm</Top>
         <Height>0cm</Height>
-        <Width>23.566cm</Width>
-        <ZIndex>6</ZIndex>
+        <Width>22.336cm</Width>
+        <ZIndex>5</ZIndex>
         <Style>
           <Border>
             <Style>Solid</Style>
@@ -498,11 +465,11 @@
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox29</rd:DefaultName>
-        <Top>1.56477cm</Top>
+        <Top>1.68424cm</Top>
         <Left>0.07999cm</Left>
         <Height>0.6cm</Height>
         <Width>1.48231cm</Width>
-        <ZIndex>7</ZIndex>
+        <ZIndex>6</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
@@ -533,7 +500,7 @@ ulaz materijala</Value>
         <Left>1.5623cm</Left>
         <Height>0.6cm</Height>
         <Width>2.53528cm</Width>
-        <ZIndex>8</ZIndex>
+        <ZIndex>7</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
@@ -559,11 +526,11 @@ ulaz materijala</Value>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox29</rd:DefaultName>
-        <Top>1.56477cm</Top>
+        <Top>1.68424cm</Top>
         <Left>4.49446cm</Left>
         <Height>0.6cm</Height>
         <Width>2.35889cm</Width>
-        <ZIndex>9</ZIndex>
+        <ZIndex>8</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
@@ -589,11 +556,11 @@ ulaz materijala</Value>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox29</rd:DefaultName>
-        <Top>1.56477cm</Top>
+        <Top>1.68424cm</Top>
         <Left>7.84428cm</Left>
         <Height>0.6cm</Height>
         <Width>3.05654cm</Width>
-        <ZIndex>10</ZIndex>
+        <ZIndex>9</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
@@ -619,11 +586,11 @@ ulaz materijala</Value>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox29</rd:DefaultName>
-        <Top>1.56477cm</Top>
+        <Top>1.68424cm</Top>
         <Left>11.95036cm</Left>
         <Height>0.6cm</Height>
         <Width>2.32361cm</Width>
-        <ZIndex>11</ZIndex>
+        <ZIndex>10</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
@@ -649,11 +616,11 @@ ulaz materijala</Value>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox29</rd:DefaultName>
-        <Top>1.56477cm</Top>
+        <Top>1.68424cm</Top>
         <Left>14.45036cm</Left>
         <Height>0.6cm</Height>
         <Width>3.19193cm</Width>
-        <ZIndex>12</ZIndex>
+        <ZIndex>11</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
@@ -679,11 +646,11 @@ ulaz materijala</Value>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox29</rd:DefaultName>
-        <Top>1.56477cm</Top>
-        <Left>17.81867cm</Left>
+        <Top>1.68424cm</Top>
+        <Left>17.85395cm</Left>
         <Height>0.6cm</Height>
         <Width>2.71407cm</Width>
-        <ZIndex>13</ZIndex>
+        <ZIndex>12</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
@@ -709,11 +676,11 @@ ulaz materijala</Value>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox29</rd:DefaultName>
-        <Top>1.56477cm</Top>
+        <Top>1.68424cm</Top>
         <Left>20.70913cm</Left>
         <Height>0.6cm</Height>
         <Width>2.1825cm</Width>
-        <ZIndex>14</ZIndex>
+        <ZIndex>13</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
@@ -726,10 +693,10 @@ ulaz materijala</Value>
       </Textbox>
       <Line Name="Line4">
         <Top>5.01854cm</Top>
-        <Left>17.48121cm</Left>
+        <Left>16.25121cm</Left>
         <Height>0cm</Height>
         <Width>6.08479cm</Width>
-        <ZIndex>15</ZIndex>
+        <ZIndex>14</ZIndex>
         <Style>
           <Border>
             <Style>Solid</Style>
@@ -752,10 +719,10 @@ ulaz materijala</Value>
         </Paragraphs>
         <rd:DefaultName>Textbox11</rd:DefaultName>
         <Top>5.31813cm</Top>
-        <Left>17.48121cm</Left>
+        <Left>16.25121cm</Left>
         <Height>0.6cm</Height>
         <Width>3.47896cm</Width>
-        <ZIndex>16</ZIndex>
+        <ZIndex>15</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
@@ -785,7 +752,40 @@ ulaz materijala</Value>
         </Paragraphs>
         <rd:DefaultName>Textbox4</rd:DefaultName>
         <Top>5.31813cm</Top>
-        <Left>21.066cm</Left>
+        <Left>19.836cm</Left>
+        <Height>0.6cm</Height>
+        <Width>2.5cm</Width>
+        <ZIndex>16</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox24">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=Fields!Datun.Value</Value>
+                <Style>
+                  <Format>dd.MM.yyyy</Format>
+                  <Language>bs-Latn-BA</Language>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox24</rd:DefaultName>
+        <Top>0.71783cm</Top>
+        <Left>11.77397cm</Left>
         <Height>0.6cm</Height>
         <Width>2.5cm</Width>
         <ZIndex>17</ZIndex>
@@ -803,7 +803,7 @@ ulaz materijala</Value>
     <Height>3.90625in</Height>
     <Style />
   </Body>
-  <Width>9.62883in</Width>
+  <Width>9.05412in</Width>
   <Page>
     <PageHeader>
       <Height>1.95792cm</Height>
@@ -817,7 +817,7 @@ ulaz materijala</Value>
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>LUTRIJA BIH - CENTRALNIMAGACIN INTERNO</Value>
+                  <Value>LUTRIJA BIH - CENTRALNI MAGACIN INTERNO</Value>
                   <Style>
                     <FontStyle>Italic</FontStyle>
                     <FontSize>12pt</FontSize>
@@ -860,7 +860,7 @@ ulaz materijala</Value>
           </Paragraphs>
           <rd:DefaultName>Textbox28</rd:DefaultName>
           <Top>0.035cm</Top>
-          <Left>21.066cm</Left>
+          <Left>19.836cm</Left>
           <Height>0.6cm</Height>
           <Width>2.5cm</Width>
           <ZIndex>1</ZIndex>
@@ -958,7 +958,7 @@ ulaz materijala</Value>
         <Line Name="Line1">
           <Top>1.81681cm</Top>
           <Height>0cm</Height>
-          <Width>23.566cm</Width>
+          <Width>22.336cm</Width>
           <ZIndex>4</ZIndex>
           <Style>
             <Border>

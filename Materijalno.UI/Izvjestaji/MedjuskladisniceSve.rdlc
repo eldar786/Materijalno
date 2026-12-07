@@ -15,7 +15,7 @@
               <Width>2.0139cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>5.48021cm</Width>
+              <Width>6.22743cm</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>4.43209cm</Width>
@@ -55,8 +55,7 @@
                       <rd:DefaultName>Textbox155</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -85,8 +84,7 @@
                       <rd:DefaultName>Textbox156</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -117,8 +115,7 @@
                       <rd:DefaultName>Brfak</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -153,8 +150,7 @@
                       <rd:DefaultName>Datun</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -187,8 +183,7 @@
                       <rd:DefaultName>Brdok</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -217,8 +212,7 @@
                       <rd:DefaultName>Textbox160</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -247,8 +241,7 @@
                       <rd:DefaultName>Textbox161</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -277,8 +270,7 @@
                       <rd:DefaultName>Textbox162</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -307,15 +299,14 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Center</TextAlign>
+                            <TextAlign>Left</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
                       <rd:DefaultName>Redbr1</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -339,15 +330,14 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Center</TextAlign>
+                            <TextAlign>Left</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
                       <rd:DefaultName>Kljnaz</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -378,8 +368,7 @@
                       <rd:DefaultName>Ident</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -408,8 +397,7 @@
                       <rd:DefaultName>NazMat1</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -440,8 +428,7 @@
                       <rd:DefaultName>Textbox56</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -468,15 +455,14 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Center</TextAlign>
+                            <TextAlign>Right</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
                       <rd:DefaultName>Kolic1</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -510,8 +496,7 @@
                       <rd:DefaultName>Nc1</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -543,8 +528,7 @@
                       <rd:DefaultName>Vrijed1</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -583,6 +567,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -613,6 +609,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -645,6 +653,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -675,6 +695,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -707,6 +739,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -739,6 +783,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -769,6 +825,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -803,6 +871,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -837,8 +917,7 @@
                       <rd:DefaultName>Textbox163</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -867,8 +946,7 @@
                       <rd:DefaultName>Textbox164</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -899,8 +977,7 @@
                       <rd:DefaultName>Textbox165</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -929,8 +1006,7 @@
                       <rd:DefaultName>Textbox166</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -959,8 +1035,7 @@
                       <rd:DefaultName>Textbox167</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -989,8 +1064,7 @@
                       <rd:DefaultName>Textbox168</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -1019,8 +1093,7 @@
                       <rd:DefaultName>Textbox169</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -1053,8 +1126,7 @@
                       <rd:DefaultName>Textbox170</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -1113,9 +1185,9 @@
         <RepeatColumnHeaders>true</RepeatColumnHeaders>
         <RepeatRowHeaders>true</RepeatRowHeaders>
         <DataSetName>DataSet1</DataSetName>
-        <Top>0.56417cm</Top>
+        <Top>0.19375cm</Top>
         <Height>2.32062cm</Height>
-        <Width>24.6968cm</Width>
+        <Width>25.44402cm</Width>
         <Style>
           <Border>
             <Style>None</Style>
@@ -1123,10 +1195,10 @@
         </Style>
       </Tablix>
     </ReportItems>
-    <Height>1.64583in</Height>
+    <Height>1.1875in</Height>
     <Style />
   </Body>
-  <Width>9.78305in</Width>
+  <Width>10.01733in</Width>
   <Page>
     <PageHeader>
       <Height>2.5812cm</Height>
@@ -1152,6 +1224,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>NazivFirme</rd:DefaultName>
+          <Top>0.78493cm</Top>
           <Height>0.25in</Height>
           <Width>3.85578in</Width>
           <Style>
@@ -1183,7 +1256,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Od</rd:DefaultName>
-          <Top>0.035cm</Top>
+          <Top>0.81993cm</Top>
           <Left>11.10933cm</Left>
           <Height>0.6cm</Height>
           <Width>2.5cm</Width>
@@ -1217,7 +1290,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Do</rd:DefaultName>
-          <Top>0.035cm</Top>
+          <Top>0.81993cm</Top>
           <Left>14.77759cm</Left>
           <Height>0.6cm</Height>
           <Width>2.5cm</Width>
@@ -1249,7 +1322,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox4</rd:DefaultName>
-          <Top>0.035cm</Top>
+          <Top>0.81993cm</Top>
           <Left>9.86423cm</Left>
           <Height>0.6cm</Height>
           <Width>0.88604cm</Width>
@@ -1281,7 +1354,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox4</rd:DefaultName>
-          <Top>0.035cm</Top>
+          <Top>0.81993cm</Top>
           <Left>13.71516cm</Left>
           <Height>0.6cm</Height>
           <Width>0.88604cm</Width>
@@ -1313,7 +1386,8 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox28</rd:DefaultName>
-          <Left>22.1968cm</Left>
+          <Top>0.00854cm</Top>
+          <Left>22.88612cm</Left>
           <Height>0.6cm</Height>
           <Width>2.5cm</Width>
           <ZIndex>5</ZIndex>
@@ -1328,9 +1402,9 @@
           </Style>
         </Textbox>
         <Line Name="Line2">
-          <Top>1.25858cm</Top>
+          <Top>1.59632cm</Top>
           <Height>0cm</Height>
-          <Width>24.84894cm</Width>
+          <Width>25.44402cm</Width>
           <ZIndex>6</ZIndex>
           <Style>
             <Border>
@@ -1339,9 +1413,10 @@
           </Style>
         </Line>
         <Line Name="Line4">
-          <Top>2.31719cm</Top>
+          <Top>2.53616cm</Top>
+          <Left>0.0579cm</Left>
           <Height>0cm</Height>
-          <Width>24.84894cm</Width>
+          <Width>25.38612cm</Width>
           <ZIndex>7</ZIndex>
           <Style>
             <Border>
@@ -1364,7 +1439,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>1.55374cm</Top>
+          <Top>1.77271cm</Top>
           <Height>0.6cm</Height>
           <Width>1.48231cm</Width>
           <ZIndex>8</ZIndex>
@@ -1394,7 +1469,7 @@ ulaz materijala</Value>
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>1.43497cm</Top>
+          <Top>1.65394cm</Top>
           <Left>1.51759cm</Left>
           <Height>0.89516cm</Height>
           <Width>2.53528cm</Width>
@@ -1424,7 +1499,7 @@ ulaz materijala</Value>
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>1.55374cm</Top>
+          <Top>1.77271cm</Top>
           <Left>5.02301cm</Left>
           <Height>0.6cm</Height>
           <Width>2.35889cm</Width>
@@ -1454,7 +1529,7 @@ ulaz materijala</Value>
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>1.5408cm</Top>
+          <Top>1.75977cm</Top>
           <Left>8.50513cm</Left>
           <Height>0.6cm</Height>
           <Width>3.05654cm</Width>
@@ -1484,8 +1559,8 @@ ulaz materijala</Value>
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>1.55374cm</Top>
-          <Left>13.20836cm</Left>
+          <Top>1.77271cm</Top>
+          <Left>14.08558cm</Left>
           <Height>0.6cm</Height>
           <Width>2.32361cm</Width>
           <ZIndex>12</ZIndex>
@@ -1514,8 +1589,8 @@ ulaz materijala</Value>
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>1.55374cm</Top>
-          <Left>16.40767cm</Left>
+          <Top>1.77271cm</Top>
+          <Left>17.37522cm</Left>
           <Height>0.6cm</Height>
           <Width>3.19193cm</Width>
           <ZIndex>13</ZIndex>
@@ -1544,8 +1619,8 @@ ulaz materijala</Value>
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>1.55374cm</Top>
-          <Left>19.77598cm</Left>
+          <Top>1.77271cm</Top>
+          <Left>20.74353cm</Left>
           <Height>0.6cm</Height>
           <Width>2.71407cm</Width>
           <ZIndex>14</ZIndex>
@@ -1574,10 +1649,10 @@ ulaz materijala</Value>
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>1.55374cm</Top>
-          <Left>22.66644cm</Left>
+          <Top>1.77271cm</Top>
+          <Left>23.63399cm</Left>
           <Height>0.6cm</Height>
-          <Width>2.1825cm</Width>
+          <Width>1.75213cm</Width>
           <ZIndex>15</ZIndex>
           <Style>
             <Border>
@@ -1590,9 +1665,9 @@ ulaz materijala</Value>
           </Style>
         </Textbox>
         <Line Name="Line3">
-          <Top>1.08219cm</Top>
+          <Top>1.66688cm</Top>
           <Height>0cm</Height>
-          <Width>24.84894cm</Width>
+          <Width>25.44402cm</Width>
           <ZIndex>16</ZIndex>
           <Style>
             <Border>
@@ -1600,6 +1675,38 @@ ulaz materijala</Value>
             </Border>
           </Style>
         </Line>
+        <Textbox Name="NazivFirme2">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>LUTRIJA BIH</Value>
+                  <Style>
+                    <FontStyle>Italic</FontStyle>
+                    <FontSize>12pt</FontSize>
+                    <FontWeight>Bold</FontWeight>
+                  </Style>
+                </TextRun>
+              </TextRuns>
+              <Style />
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>NazivFirme</rd:DefaultName>
+          <Height>0.23958in</Height>
+          <Width>1.59562in</Width>
+          <ZIndex>17</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
       </ReportItems>
       <Style>
         <Border>
@@ -1608,7 +1715,7 @@ ulaz materijala</Value>
       </Style>
     </PageHeader>
     <PageFooter>
-      <Height>1.79916cm</Height>
+      <Height>1.11124cm</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
@@ -1629,8 +1736,8 @@ ulaz materijala</Value>
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox13</rd:DefaultName>
-          <Top>0.59958cm</Top>
-          <Left>11.89552cm</Left>
+          <Top>0.17639cm</Top>
+          <Left>12.00936cm</Left>
           <Height>0.6cm</Height>
           <Width>1.26607cm</Width>
           <Style>
@@ -1660,8 +1767,8 @@ ulaz materijala</Value>
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>PageNumber</rd:DefaultName>
-          <Top>0.59958cm</Top>
-          <Left>13.09452cm</Left>
+          <Top>0.17639cm</Top>
+          <Left>13.20836cm</Left>
           <Height>0.6cm</Height>
           <Width>2.5cm</Width>
           <ZIndex>1</ZIndex>
