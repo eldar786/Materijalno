@@ -328,7 +328,7 @@
                         </Expander>
 
                         <!-- POČETNO STANJE -->
-                        <Expander Style="{StaticResource SidebarExpanderStyle}">
+                        <Expander x:Name="PocetnoStanjeMenu" Style="{StaticResource SidebarExpanderStyle}" Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}">
                             <Expander.Header>
                                 <TextBlock Text="POČETNO STANJE" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
                             </Expander.Header>
@@ -339,7 +339,7 @@
                         </Expander>
 
                         <!-- ARHIVA -->
-                        <Button x:Name="arhivaBtn" Style="{StaticResource SidebarButtonStyle}" Margin="8,10,8,6" Command="{Binding ArhivaCommand}" ContentTemplate="{x:Null}">
+                        <Button x:Name="arhivaBtn" Style="{StaticResource SidebarButtonStyle}" Margin="8,10,8,6" Command="{Binding ArhivaCommand}" ContentTemplate="{x:Null}" Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}">
                             <StackPanel Orientation="Horizontal">
                                 <Image Source="/Ikone/document.png" Width="18" Height="18" Margin="0,0,10,0" Stretch="Uniform"/>
                                 <TextBlock Text="Arhiva" VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap"/>

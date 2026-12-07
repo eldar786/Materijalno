@@ -55,6 +55,24 @@ namespace Materijalno.UI
             };
 
             base.OnStartup(e);
+
+            Materijalno.Model.Services.UserSession.SignOut();
+            var login = new LoginWindow();
+            if (login.ShowDialog() != true)
+            {
+                Shutdown();
+                return;
+            }
+
+            MainWindow = new Window { Content = new GlavniView() };
+            ShutdownMode = ShutdownMode.OnMainWindowClose;
+            MainWindow.Show();
+        }
+
+        protected override void OnExit(ExitEventArgs e)
+        {
+            Materijalno.Model.Services.UserSession.SignOut();
+            base.OnExit(e);
         }
 
         static string FormatException(string source, Exception ex)
