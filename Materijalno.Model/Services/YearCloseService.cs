@@ -37,11 +37,14 @@ namespace Materijalno.Model.Services
         private int Transfer(materijalno_knjigovodstvoContext db)
         {
             MaterialPostingService.LockLedger(db);
-            var inventory = db.Inv.AsNoTracking().OrderBy(i => i.Kljnaz).ThenBy(i => i.Ident)
-                .ThenBy(i => i.FoxRecno ?? int.MaxValue).ThenBy(i => i.Id).ToList();
+            // APPEND FROM INV includes its empty technical record. Preserve
+            // physical input order, including placeholders, like the Fox table.
+            var inventory = db.Inv.IgnoreQueryFilters().AsNoTracking().Where(i => !i.IsArchived)
+                .OrderBy(i => i.FoxRecno ?? int.MaxValue).ThenBy(i => i.Id).ToList();
+            var businessInventory = inventory.Where(i => !i.IsDraft).ToList();
             // Fox's COUNT<2 accounts for its empty placeholder record. SQL drafts
             // are not business inventory, so one genuine saved item is sufficient.
-            if (inventory.Count == 0) throw new InvalidOperationException("Već je formirano početno stanje ili inventurni popis nije unesen.");
+            if (businessInventory.Count == 0) throw new InvalidOperationException("Već je formirano početno stanje ili inventurni popis nije unesen.");
 
             // forpoc.scx opens MAT on Kljnazi, then GO BOTTOM; SKIP -1.
             // Neither ActiveBookYear nor MAX(datum) is the Fox year check.
@@ -53,28 +56,27 @@ namespace Materijalno.Model.Services
             int sourceYear = previous.Datun.Value.Year;
             if (sourceYear == _today().Year) throw new InvalidOperationException("Niste završili tekuću godinu.");
 
-            if (inventory.Any(i => !i.Datun.HasValue || !i.Kljnaz.HasValue || string.IsNullOrWhiteSpace(i.Ident) ||
+            if (businessInventory.Any(i => !i.Datun.HasValue || !i.Kljnaz.HasValue || string.IsNullOrWhiteSpace(i.Ident) ||
                 !i.Kolic.HasValue || i.Kolic < 0 || i.Nc < 0 || i.Vrijed < 0 || i.Status != "P"))
                 throw new InvalidOperationException("Inventurni popis sadrži neispravnu stavku. Provjerite datum, skladište, materijal, količinu i cijenu.");
 
             // APPEND FROM INV keeps the source dates and amounts, including zero
             // quantities. Do not recalculate prices, re-number rows, require 31.12,
             // compare to book balances, or replace dates with calendarYear+1.
-            int targetYear = inventory.Max(i => i.Datun.Value.Year);
-            // Replace the physical table contents, including previously archived
-            // rows. SQL does not need Fox's empty cursor-placeholder records.
-            // The inventory has been read into memory; it is deleted only AFTER
-            // the new MAT rows have been saved successfully in this transaction.
-            db.Database.ExecuteSqlRaw("DELETE FROM dbo.mat;");
+            int targetYear = businessInventory.Max(i => i.Datun.Value.Year);
+            // forpoc.scx deletes REDBR>0, rather than all physical records.
+            // Existing blank rows survive; INV contributes its own blank row.
+            db.Database.ExecuteSqlRaw("DELETE FROM dbo.mat WHERE redbr>0;");
             // KOMAT/KORAC exist only as immutable fox_raw snapshots in this app.
-            // Preserve export receipts/counters: this operation never touches Oracle.
+            // Fox does not reset BROJU/BROJI/BROJM here; they are per-year
+            // counters. Keep them and export receipts; never touch Oracle.
             var documents = new Dictionary<string, MaterialDocument>(StringComparer.Ordinal);
             foreach (var item in inventory)
             {
-                int year = item.Datun.Value.Year, warehouse = item.Kljnaz.Value;
+                int year = item.Datun?.Year ?? targetYear, warehouse = item.Kljnaz ?? 0;
                 string number = item.Brfak ?? "", key = year + "|" + warehouse + "|" + number;
-                MaterialDocument document;
-                if (!documents.TryGetValue(key, out document))
+                MaterialDocument document = null;
+                if (!item.IsDraft && !documents.TryGetValue(key, out document))
                 {
                     document = db.MaterialDocuments.SingleOrDefault(d => d.Status == "P" && d.BookYear == year && d.Warehouse == warehouse && d.Number == number);
                     if (document == null)
@@ -92,16 +94,19 @@ namespace Materijalno.Model.Services
                     Cartro = item.Cartro, Zavtro = item.Zavtro, Ppp = item.Ppp, Tarifa = item.Tarifa,
                     Fvrijed = item.Fvrijed, Porppp = item.Porppp, Kontosklad = item.Kontosklad,
                     Kontosklad1 = item.Kontosklad1, Trospe = item.Trospe, Ourst = item.Ourst, Mjtst = item.Mjtst,
-                    IsDraft = false, IsArchived = false, BookYear = year, DocumentId = document.Id, Medus = ""
+                    IsDraft = item.IsDraft, IsArchived = false, BookYear = year, DocumentId = document?.Id, Medus = ""
                 });
+                // Save each append in source record order. EF may reorder a
+                // mixed batch by document FK, moving the blank INV record.
+                db.SaveChanges();
             }
             db.ApplicationSettings.Single(s => s.KeyName == "ActiveBookYear").Value = targetYear.ToString(System.Globalization.CultureInfo.InvariantCulture);
             var audit = db.YearCloses.SingleOrDefault(c => c.BookYear == sourceYear);
             if (audit == null) { audit = new YearClose { BookYear = sourceYear }; db.YearCloses.Add(audit); }
             audit.NextYear = targetYear; audit.CreatedAt = DateTime.UtcNow; audit.Source = "FoxInventory";
-            audit.Quantity = inventory.Sum(i => i.Kolic ?? 0); audit.Value = inventory.Sum(i => i.Vrijed);
+            audit.Quantity = businessInventory.Sum(i => i.Kolic ?? 0); audit.Value = businessInventory.Sum(i => i.Vrijed);
             db.SaveChanges();
-            db.Database.ExecuteSqlRaw("DELETE FROM dbo.inv; DELETE FROM dbo.nalmat;");
+            db.Database.ExecuteSqlRaw("DELETE FROM dbo.inv WHERE redbr>0; DELETE FROM dbo.nalmat;");
             return targetYear;
         }
     }

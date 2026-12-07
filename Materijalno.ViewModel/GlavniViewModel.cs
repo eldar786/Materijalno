@@ -19,6 +19,18 @@ namespace Materijalno.ViewModel
         ApplicationViewModel _avm;
         private object _odabraniVM;
 
+        private readonly Materijalno.Model.Services.ApplicationUser _user = Materijalno.Model.Services.UserSession.CurrentUser;
+        public bool IsAdmin => _user != null && _user.IsAdmin;
+        public string CurrentUserName => _user?.Name ?? string.Empty;
+
+        private ICommand CreateAdminCommand(Action openPage)
+        {
+            return new RelayCommand(() =>
+            {
+                if (IsAdmin) _navigationGuard.TryNavigate(openPage);
+            }, () => IsAdmin);
+        }
+
         private readonly PrometNavigationGuard _navigationGuard = new PrometNavigationGuard(message =>
             MessageBox.Show(message, "Nedovršen unos prometa", MessageBoxButton.OK, MessageBoxImage.Warning));
 
@@ -83,8 +95,8 @@ namespace Materijalno.ViewModel
         {
             SifarnikSkladistaCommand = CreateMenuCommand(OtvoriSifarnikSkladista);
             ZaduzenjeCommand = CreateMenuCommand(OtvoriZaduzenje);
-            PostavkaNovogPocetnogStanjaCommand = CreateMenuCommand(OtvoriPostavkaNovogPocetnogStanja);
-            PocetnoStanjePrviPutCommand = CreateMenuCommand(OtvoriPocetnoStanjePrviPut);
+            PostavkaNovogPocetnogStanjaCommand = CreateAdminCommand(OtvoriPostavkaNovogPocetnogStanja);
+            PocetnoStanjePrviPutCommand = CreateAdminCommand(OtvoriPocetnoStanjePrviPut);
             StampanjeInventurnihZalihaCommand = CreateMenuCommand(OtvoriStampanjeInventurnihZaliha);
             UnosInventurnogStanjaCommand = CreateMenuCommand(OtvoriUnosInventurnogStanja);
             NaloziZaFinansijePrintanjeNalogaCommand = CreateMenuCommand(OtvoriNaloziZaFinansijePrintanjeNaloga);
@@ -118,7 +130,7 @@ namespace Materijalno.ViewModel
             MedjuskladisniceSveCommand = CreateMenuCommand(OtvoriMedjuskladisniceSve);
             MedjuskladisniceJednaCommand = CreateMenuCommand(OtvoriMedjuskladisniceJedna);
             ZaJednuKalkulacijuPregledIzlazaCommand = CreateMenuCommand(OtvoriZaJednuKalkulacijuPregledIzlaza);
-            ArhivaCommand = CreateMenuCommand(Arhiva);
+            ArhivaCommand = CreateAdminCommand(Arhiva);
 
         }
 
@@ -129,6 +141,7 @@ namespace Materijalno.ViewModel
 
         public void OtvoriPostavkaNovogPocetnogStanja()
         {
+            if (!IsAdmin) return;
             OdabraniVM = new PostavkaNovogPocetnogstanjaViewModel(this);
         }
 
@@ -224,6 +237,7 @@ namespace Materijalno.ViewModel
 
         public void OtvoriPocetnoStanjePrviPut()
         {
+            if (!IsAdmin) return;
             OdabraniVM = new PocetnoStanjePrviPutViewModel(this);
         }
 
@@ -305,6 +319,7 @@ namespace Materijalno.ViewModel
         }
         public void Arhiva()
         {
+            if (!IsAdmin) return;
             if (MessageBox.Show("Napraviti rezervnu kopiju trenutne Fox SQL baze?", "Arhiva", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
             try
             {
@@ -331,6 +346,7 @@ namespace Materijalno.ViewModel
 
             set
             {
+                if (!IsAdmin && (value is PocetnoStanjePrviPutViewModel || value is PostavkaNovogPocetnogstanjaViewModel)) return;
                 _odabraniVM = value;
                 _navigationGuard.TrackPage(value);
                 OnPropertyChanged("OdabraniVM");

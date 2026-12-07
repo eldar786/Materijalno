@@ -98,6 +98,7 @@ namespace Materijalno.UI
                     : "Materijalno | Materijalno knjigovodstvo";
                 EnvironmentText.Text = database.StartsWith("materijalno_fox_test_", StringComparison.OrdinalIgnoreCase)
                     ? "TESTNI PODACI" : "MATERIJALNO";
+                window.Title += " | " + ((GlavniViewModel)DataContext).CurrentUserName;
             }
             TodayText.Text = DateTime.Today.ToString("dd.MM.yyyy.");
             UpdateWorkspace();

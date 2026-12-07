@@ -198,6 +198,7 @@
     <Compile Include="Komitenti.cs" />
     <Compile Include="ObservableObject.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\UserSession.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\.editorconfig">

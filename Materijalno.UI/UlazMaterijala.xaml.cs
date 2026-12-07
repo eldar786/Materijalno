@@ -24,6 +24,14 @@ namespace Materijalno.UI
     /// </summary>
     public partial class UlazMaterijala : UserControl
     {
+        private void Ident_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            var input = sender as TextBox;
+            if (input == null || input.IsKeyboardFocusWithin) return;
+            input.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+            if (!Validation.GetHasError(input) && DataContext is UlazMaterijalaViewModel vm)
+                vm.OsvjeziCommand?.Execute(null);
+        }
         private void Komitent_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
         {
             var input = sender as TextBox;

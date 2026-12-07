@@ -47,11 +47,6 @@
             <TextBox.InputBindings>
               <MouseBinding Gesture="RightClick" Command="{Binding OtvoriKomitentListuCommand}"/>
             </TextBox.InputBindings>
-            <i:Interaction.Triggers>
-              <i:EventTrigger EventName="GotFocus">
-                <i:InvokeCommandAction Command="{Binding BrojKalkulacijeCommand}"/>
-              </i:EventTrigger>
-            </i:Interaction.Triggers>
           </TextBox>
                         <TextBox Text="{Binding CurrentNazivZaSifruKomitenta, UpdateSourceTrigger=PropertyChanged}" Margin="18,0,0,0" IsEnabled="False" KeyDown="TextBox_KeyDown" FontSize="14" Name="SifraKomitenta" VerticalAlignment="Center" MinHeight="30" Width="320">
             <TextBox.InputBindings>
@@ -77,13 +72,7 @@
         </StackPanel>
         <StackPanel Orientation="Horizontal" Margin="0,0,18,4">
           <Label FontSize="13" VerticalAlignment="Center" Width="150" Padding="0,5,8,5">Šifra materijala</Label>
-          <TextBox x:Name="txtIdent" Text="{Binding CurrentItemMat.Ident}" KeyDown="TextBox_KeyDown" FontSize="14" Focusable="True" VerticalAlignment="Center" MinHeight="30" Width="170" MaxLength="9">
-            <i:Interaction.Triggers>
-              <i:EventTrigger EventName="LostFocus">
-                <i:InvokeCommandAction Command="{Binding OsvjeziCommand}"/>
-              </i:EventTrigger>
-            </i:Interaction.Triggers>
-          </TextBox>
+          <TextBox x:Name="txtIdent" Text="{Binding CurrentItemMat.Ident, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" KeyDown="TextBox_KeyDown" LostKeyboardFocus="Ident_LostKeyboardFocus" FontSize="14" Focusable="True" VerticalAlignment="Center" MinHeight="30" Width="170" MaxLength="9"/>
           <TextBox Text="{Binding CurrentItemTabMaterijala.Nazmat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="10,0,0,0" FontSize="14" IsEnabled="False" VerticalAlignment="Center" MinHeight="30" Width="320"/>
         </StackPanel>
       </WrapPanel>
@@ -112,7 +101,7 @@
       <WrapPanel Margin="0,0,0,12">
         <StackPanel Orientation="Horizontal" Margin="0,0,18,4">
           <Label FontSize="13" VerticalAlignment="Center" Width="150" Padding="0,5,8,5">Iznos PDV-a</Label>
-          <TextBox Text="{Binding CurrentItemMat.Porppp, TargetNullValue='0,00', StringFormat=N2, ConverterCulture='de-DE', UpdateSourceTrigger=PropertyChanged}" KeyDown="TextBox_KeyDown" FontSize="14" VerticalAlignment="Center" MinHeight="30" Width="170" TextAlignment="Right" Typography.NumeralAlignment="Tabular">
+          <TextBox Text="{Binding CurrentItemMat.Porppp, TargetNullValue='0,00', StringFormat=N2, ConverterCulture='de-DE', UpdateSourceTrigger=PropertyChanged}" KeyDown="TextBox_KeyDown" FontSize="14" VerticalAlignment="Center" MinHeight="30" Width="170" TextAlignment="Right" Typography.NumeralAlignment="Tabular" quantity:QuantityInput.SelectAllOnFocus="True">
             <i:Interaction.Triggers>
               <i:EventTrigger EventName="LostFocus">
                 <i:InvokeCommandAction Command="{Binding NabavnaCijenaCommand}"/>
