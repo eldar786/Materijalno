@@ -54,7 +54,7 @@
 
 
         <Label Grid.Row="3" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="13">Do datuma:</Label>
-        <DatePicker SelectedDate="{Binding Datun}" Grid.Row="3" KeyDown="TextBox_KeyDown" Grid.Column="2" HorizontalAlignment="Center" Height="30" FontSize="18" Width="140" SelectedDateChanged="datDo_SelectedDateChanged" Name="dtpDo"/>
+        <DatePicker SelectedDate="{Binding Datun, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Language="de-DE" SelectedDateFormat="Short" Grid.Row="3" Loaded="DatePicker_Loaded" PreviewKeyDown="DatePicker_PreviewKeyDown" Grid.Column="2" HorizontalAlignment="Center" Height="30" FontSize="18" Width="140" SelectedDateChanged="datDo_SelectedDateChanged" Name="dtpDo"/>
        
         <Label Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13">Količina</Label>
         <Label Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13">Cijena</Label>
