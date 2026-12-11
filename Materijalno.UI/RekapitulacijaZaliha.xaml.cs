@@ -34,6 +34,7 @@ namespace Materijalno.UI
             if (datePicker == null)
                 return;
 
+            datePicker.ApplyTemplate();
             DatePickerTextBox textBox =
                 datePicker.Template.FindName("PART_TextBox", datePicker)
                 as DatePickerTextBox;
@@ -41,11 +42,19 @@ namespace Materijalno.UI
             if (textBox == null)
                 return;
 
+            textBox.MaxLength = 10;
+            textBox.GotKeyboardFocus -= DatePickerTextBox_GotKeyboardFocus;
+            textBox.GotKeyboardFocus += DatePickerTextBox_GotKeyboardFocus;
             textBox.PreviewTextInput -= DatePickerTextBox_PreviewTextInput;
             textBox.PreviewTextInput += DatePickerTextBox_PreviewTextInput;
 
             textBox.PreviewKeyDown -= DatePickerTextBox_PreviewKeyDown;
             textBox.PreviewKeyDown += DatePickerTextBox_PreviewKeyDown;
+        }
+
+        private void DatePickerTextBox_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            ((DatePickerTextBox)sender).SelectAll();
         }
 
         private string FormatDateDigits(string digits)
@@ -140,7 +149,7 @@ namespace Materijalno.UI
             }
 
             // Sačuvaj datum u CurrentItemMat.Datnar
-            datePicker.SelectedDate = date;
+            datePicker.SetCurrentValue(DatePicker.SelectedDateProperty, date.Date);
 
             datePicker.GetBindingExpression(
                 DatePicker.SelectedDateProperty)?.UpdateSource();

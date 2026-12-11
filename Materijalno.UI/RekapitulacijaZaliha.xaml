@@ -100,7 +100,7 @@
                 <TextBlock Grid.Column="0" Text="Do datuma" Style="{StaticResource FormLabelStyle}"/>
 
 
-                <DatePicker Grid.Column="1" SelectedDate="{Binding CurrentItemMat.Datnar, UpdateSourceTrigger=PropertyChanged}" Name="dtpOd" Style="{StaticResource FormDatePickerStyle}" VerticalAlignment="Center"/>
+                <DatePicker Grid.Column="1" SelectedDate="{Binding CurrentItemMat.Datnar, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Name="dtpOd" Language="de-DE" SelectedDateFormat="Short" Loaded="DatePicker_Loaded" Style="{StaticResource FormDatePickerStyle}" VerticalAlignment="Center"/>
 
 
                 <!-- ŠTAMPA -->

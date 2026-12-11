@@ -60,9 +60,9 @@
         <Label Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13">Cijena</Label>
         <Label Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13">Vrijednost</Label>
 
-        <TextBox Grid.Row="5" Text="{Binding Kolic, StringFormat=N0, TargetNullValue='0', ConverterCulture='de-DE'}" KeyDown="TextBox_KeyDown" Name="kolicina" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="14" Width="120" IsEnabled="False"/>
-        <TextBox Text="{Binding Nc, StringFormat=N9, TargetNullValue='0,00', ConverterCulture='de-DE', UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" IsEnabled="False" Grid.Row="5" KeyDown="TextBox_KeyDown" Name="cijena" Grid.Column="2" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="14" Width="120"/>
-        <TextBox Text="{Binding Vrijed, StringFormat=N2, ConverterCulture='de-DE', TargetNullValue='0,00', UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" IsEnabled="False" Grid.Row="5" KeyDown="TextBox_KeyDown" Name="vrijednost" Grid.Column="3" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="14" Width="120"/>
+        <TextBox Grid.Row="5" Text="{Binding Kolic, StringFormat=N0, TargetNullValue='0', ConverterCulture='de-DE'}" KeyDown="TextBox_KeyDown" Name="kolicina" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="14" Width="150" IsEnabled="False"/>
+        <TextBox Text="{Binding Nc, StringFormat=N9, TargetNullValue='0,00', ConverterCulture='de-DE', UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" IsEnabled="False" Grid.Row="5" KeyDown="TextBox_KeyDown" Name="cijena" Grid.Column="2" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="14" Width="150"/>
+        <TextBox Text="{Binding Vrijed, StringFormat=N2, ConverterCulture='de-DE', TargetNullValue='0,00', UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" IsEnabled="False" Grid.Row="5" KeyDown="TextBox_KeyDown" Name="vrijednost" Grid.Column="3" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="14" Width="150"/>
 
 
         <Grid Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="6" HorizontalAlignment="Center" VerticalAlignment="Center">
