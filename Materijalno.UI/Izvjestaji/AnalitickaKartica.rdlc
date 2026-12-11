@@ -690,7 +690,6 @@
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
                 <TablixCell>
@@ -1245,7 +1244,7 @@
   <Width>9.19929in</Width>
   <Page>
     <PageFooter>
-      <Height>1.40229cm</Height>
+      <Height>0.92604cm</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
@@ -1266,7 +1265,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox13</rd:DefaultName>
-          <Top>0.41438cm</Top>
+          <Top>0.09688cm</Top>
           <Left>9.66599cm</Left>
           <Height>0.6cm</Height>
           <Width>1.26607cm</Width>
@@ -1297,7 +1296,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>PageNumber</rd:DefaultName>
-          <Top>0.41438cm</Top>
+          <Top>0.09688cm</Top>
           <Left>10.86499cm</Left>
           <Height>0.6cm</Height>
           <Width>2.5cm</Width>

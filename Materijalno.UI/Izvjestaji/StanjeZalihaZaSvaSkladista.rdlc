@@ -9,16 +9,16 @@
               <Width>1.69926cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>5.69269cm</Width>
+              <Width>6.05325cm</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>1.07605cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>2.68121cm</Width>
+              <Width>2.51259cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>3.18792cm</Width>
+              <Width>3.1516cm</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>2.3329cm</Width>
@@ -54,14 +54,8 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <TopBorder>
-                          <Color>Black</Color>
-                        </TopBorder>
-                        <BottomBorder>
-                          <Color>Black</Color>
-                        </BottomBorder>
                         <LeftBorder>
-                          <Color>Black</Color>
+                          <Style>None</Style>
                         </LeftBorder>
                         <RightBorder>
                           <Style>None</Style>
@@ -101,10 +95,10 @@
                           <Style>Solid</Style>
                         </Border>
                         <TopBorder>
-                          <Color>Black</Color>
+                          <Width>1pt</Width>
                         </TopBorder>
                         <BottomBorder>
-                          <Color>Black</Color>
+                          <Width>1pt</Width>
                         </BottomBorder>
                         <LeftBorder>
                           <Style>None</Style>
@@ -143,10 +137,10 @@
                           <Style>Solid</Style>
                         </Border>
                         <TopBorder>
-                          <Color>Black</Color>
+                          <Width>1pt</Width>
                         </TopBorder>
                         <BottomBorder>
-                          <Color>Black</Color>
+                          <Width>1pt</Width>
                         </BottomBorder>
                         <LeftBorder>
                           <Style>None</Style>
@@ -187,10 +181,10 @@
                           <Style>Solid</Style>
                         </Border>
                         <TopBorder>
-                          <Color>Black</Color>
+                          <Width>1pt</Width>
                         </TopBorder>
                         <BottomBorder>
-                          <Color>Black</Color>
+                          <Width>1pt</Width>
                         </BottomBorder>
                         <LeftBorder>
                           <Style>None</Style>
@@ -229,10 +223,10 @@
                           <Style>Solid</Style>
                         </Border>
                         <TopBorder>
-                          <Color>Black</Color>
+                          <Width>1pt</Width>
                         </TopBorder>
                         <BottomBorder>
-                          <Color>Black</Color>
+                          <Width>1pt</Width>
                         </BottomBorder>
                         <LeftBorder>
                           <Style>None</Style>
@@ -250,38 +244,39 @@
                 </TablixCell>
                 <TablixCell>
                   <CellContents>
-                    <Textbox Name="Textbox161">
+                    <Textbox Name="Textbox152">
                       <CanGrow>true</CanGrow>
                       <KeepTogether>true</KeepTogether>
                       <Paragraphs>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value />
-                              <Style />
+                              <Value>=Sum(Fields!Vrijed.Value)</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                                <Format>n2</Format>
+                                <Language>bs-Latn-BA</Language>
+                              </Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox161</rd:DefaultName>
+                      <rd:DefaultName>Textbox152</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <TopBorder>
-                          <Color>Black</Color>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                          <Width>1pt</Width>
                         </TopBorder>
                         <BottomBorder>
-                          <Color>Black</Color>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                          <Width>1pt</Width>
                         </BottomBorder>
-                        <LeftBorder>
-                          <Style>None</Style>
-                        </LeftBorder>
-                        <RightBorder>
-                          <Color>Black</Color>
-                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -309,7 +304,7 @@
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Center</TextAlign>
+                            <TextAlign>Left</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
@@ -469,195 +464,6 @@
                         </Paragraph>
                       </Paragraphs>
                       <rd:DefaultName>Vrijed1</rd:DefaultName>
-                      <Style>
-                        <Border>
-                          <Style>None</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
-                        <PaddingTop>2pt</PaddingTop>
-                        <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-              </TablixCells>
-            </TablixRow>
-            <TablixRow>
-              <Height>0.6cm</Height>
-              <TablixCells>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name="Textbox145">
-                      <CanGrow>true</CanGrow>
-                      <KeepTogether>true</KeepTogether>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value />
-                              <Style />
-                            </TextRun>
-                          </TextRuns>
-                          <Style>
-                            <TextAlign>Left</TextAlign>
-                          </Style>
-                        </Paragraph>
-                      </Paragraphs>
-                      <rd:DefaultName>Textbox145</rd:DefaultName>
-                      <Style>
-                        <Border>
-                          <Style>None</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
-                        <PaddingTop>2pt</PaddingTop>
-                        <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name="Textbox146">
-                      <CanGrow>true</CanGrow>
-                      <KeepTogether>true</KeepTogether>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value />
-                              <Style />
-                            </TextRun>
-                          </TextRuns>
-                          <Style />
-                        </Paragraph>
-                      </Paragraphs>
-                      <rd:DefaultName>Textbox146</rd:DefaultName>
-                      <Style>
-                        <Border>
-                          <Style>None</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
-                        <PaddingTop>2pt</PaddingTop>
-                        <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name="Textbox147">
-                      <CanGrow>true</CanGrow>
-                      <KeepTogether>true</KeepTogether>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value />
-                              <Style />
-                            </TextRun>
-                          </TextRuns>
-                          <Style>
-                            <TextAlign>Left</TextAlign>
-                          </Style>
-                        </Paragraph>
-                      </Paragraphs>
-                      <rd:DefaultName>Textbox147</rd:DefaultName>
-                      <Style>
-                        <Border>
-                          <Style>None</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
-                        <PaddingTop>2pt</PaddingTop>
-                        <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name="Textbox148">
-                      <CanGrow>true</CanGrow>
-                      <KeepTogether>true</KeepTogether>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value />
-                              <Style />
-                            </TextRun>
-                          </TextRuns>
-                          <Style />
-                        </Paragraph>
-                      </Paragraphs>
-                      <rd:DefaultName>Textbox148</rd:DefaultName>
-                      <Style>
-                        <Border>
-                          <Style>None</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
-                        <PaddingTop>2pt</PaddingTop>
-                        <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name="Textbox56">
-                      <CanGrow>true</CanGrow>
-                      <KeepTogether>true</KeepTogether>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value />
-                              <Style>
-                                <FontWeight>Bold</FontWeight>
-                              </Style>
-                            </TextRun>
-                          </TextRuns>
-                          <Style />
-                        </Paragraph>
-                      </Paragraphs>
-                      <rd:DefaultName>Textbox56</rd:DefaultName>
-                      <Style>
-                        <Border>
-                          <Style>None</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
-                        <PaddingTop>2pt</PaddingTop>
-                        <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name="Textbox152">
-                      <CanGrow>true</CanGrow>
-                      <KeepTogether>true</KeepTogether>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value>=Sum(Fields!Vrijed.Value)</Value>
-                              <Style>
-                                <FontWeight>Bold</FontWeight>
-                                <Format>n2</Format>
-                                <Language>bs-Latn-BA</Language>
-                              </Style>
-                            </TextRun>
-                          </TextRuns>
-                          <Style />
-                        </Paragraph>
-                      </Paragraphs>
-                      <rd:DefaultName>Textbox152</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -891,9 +697,6 @@
                 <TablixMember>
                   <Group Name="Details1" />
                 </TablixMember>
-                <TablixMember>
-                  <KeepWithGroup>Before</KeepWithGroup>
-                </TablixMember>
               </TablixMembers>
             </TablixMember>
             <TablixMember>
@@ -904,10 +707,9 @@
         <RepeatColumnHeaders>true</RepeatColumnHeaders>
         <RepeatRowHeaders>true</RepeatRowHeaders>
         <DataSetName>DataSet1</DataSetName>
-        <Top>0.58594cm</Top>
-        <Left>0cm</Left>
-        <Height>2.32062cm</Height>
-        <Width>16.67003cm</Width>
+        <Top>0.10583cm</Top>
+        <Height>1.72062cm</Height>
+        <Width>16.82565cm</Width>
         <Style>
           <Border>
             <Style>None</Style>
@@ -915,20 +717,20 @@
         </Style>
       </Tablix>
     </ReportItems>
-    <Height>1.77083in</Height>
+    <Height>0.77083in</Height>
     <Style />
   </Body>
-  <Width>6.61509in</Width>
+  <Width>6.62427in</Width>
   <Page>
     <PageHeader>
-      <Height>3.51041cm</Height>
+      <Height>2.16103cm</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
         <Line Name="Line2">
-          <Top>1.96702cm</Top>
+          <Top>1.13827cm</Top>
           <Height>0cm</Height>
-          <Width>16.67003cm</Width>
+          <Width>16.80233cm</Width>
           <Style>
             <Border>
               <Style>Solid</Style>
@@ -936,10 +738,9 @@
           </Style>
         </Line>
         <Line Name="Line4">
-          <Top>3.33403cm</Top>
-          <Left>0cm</Left>
+          <Top>2.02049cm</Top>
           <Height>0cm</Height>
-          <Width>16.67003cm</Width>
+          <Width>16.80233cm</Width>
           <ZIndex>1</ZIndex>
           <Style>
             <Border>
@@ -962,8 +763,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.26218cm</Top>
-          <Left>0cm</Left>
+          <Top>1.2441cm</Top>
           <Height>0.6cm</Height>
           <Width>2.75421cm</Width>
           <ZIndex>2</ZIndex>
@@ -992,7 +792,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.26218cm</Top>
+          <Top>1.2441cm</Top>
           <Left>2.75421cm</Left>
           <Height>0.6cm</Height>
           <Width>3.05654cm</Width>
@@ -1022,8 +822,8 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.26218cm</Top>
-          <Left>9.49186cm</Left>
+          <Top>1.2441cm</Top>
+          <Left>10.03356cm</Left>
           <Height>0.6cm</Height>
           <Width>1.65735cm</Width>
           <ZIndex>4</ZIndex>
@@ -1052,10 +852,10 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.26218cm</Top>
-          <Left>13.90304cm</Left>
+          <Top>1.2441cm</Top>
+          <Left>14.95072cm</Left>
           <Height>0.6cm</Height>
-          <Width>2.37011cm</Width>
+          <Width>1.71851cm</Width>
           <ZIndex>5</ZIndex>
           <Style>
             <Border>
@@ -1068,9 +868,9 @@
           </Style>
         </Textbox>
         <Line Name="Line3">
-          <Top>1.79063cm</Top>
+          <Top>1.03243cm</Top>
           <Height>0cm</Height>
-          <Width>16.67003cm</Width>
+          <Width>16.80233cm</Width>
           <ZIndex>6</ZIndex>
           <Style>
             <Border>
@@ -1096,7 +896,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Datun</rd:DefaultName>
-          <Top>0.77639cm</Top>
+          <Top>0.3266cm</Top>
           <Left>10.03356cm</Left>
           <Height>0.6cm</Height>
           <Width>2.5cm</Width>
@@ -1157,8 +957,8 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.26218cm</Top>
-          <Left>6.51481cm</Left>
+          <Top>1.2441cm</Top>
+          <Left>7.56249cm</Left>
           <Height>0.6cm</Height>
           <Width>1.95319cm</Width>
           <ZIndex>9</ZIndex>
@@ -1189,7 +989,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox3</rd:DefaultName>
-          <Top>0.77639cm</Top>
+          <Top>0.3266cm</Top>
           <Left>3.67047cm</Left>
           <Height>0.6cm</Height>
           <Width>6.25726cm</Width>
@@ -1205,9 +1005,9 @@
           </Style>
         </Textbox>
         <Line Name="Line5">
-          <Top>3.26347cm</Top>
+          <Top>1.94993cm</Top>
           <Height>0cm</Height>
-          <Width>16.67003cm</Width>
+          <Width>16.80233cm</Width>
           <ZIndex>11</ZIndex>
           <Style>
             <Border>
@@ -1223,7 +1023,7 @@
       </Style>
     </PageHeader>
     <PageFooter>
-      <Height>1.48166cm</Height>
+      <Height>0.84666cm</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
@@ -1244,7 +1044,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox13</rd:DefaultName>
-          <Top>0.44083cm</Top>
+          <Top>0.00966cm</Top>
           <Left>7.56249cm</Left>
           <Height>0.6cm</Height>
           <Width>1.26607cm</Width>
@@ -1275,7 +1075,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>PageNumber</rd:DefaultName>
-          <Top>0.44083cm</Top>
+          <Top>0.00966cm</Top>
           <Left>9.04169cm</Left>
           <Height>0.6cm</Height>
           <Width>2.5cm</Width>

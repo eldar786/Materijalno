@@ -9,16 +9,16 @@
               <Width>2.06143cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>3.74932cm</Width>
+              <Width>5.03263cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>1.88784cm</Width>
+              <Width>1.42552cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>1.91863cm</Width>
+              <Width>2.14979cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>3.00271cm</Width>
+              <Width>3.23387cm</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>2.5cm</Width>
@@ -50,6 +50,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -80,6 +92,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -112,6 +136,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -145,6 +181,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -178,6 +226,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -211,6 +271,18 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <TopBorder>
+                          <Style>None</Style>
+                        </TopBorder>
+                        <BottomBorder>
+                          <Width>1pt</Width>
+                        </BottomBorder>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -243,8 +315,7 @@
                       <rd:DefaultName>Textbox37</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -273,8 +344,7 @@
                       <rd:DefaultName>Textbox39</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -303,8 +373,7 @@
                       <rd:DefaultName>Textbox50</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -333,8 +402,7 @@
                       <rd:DefaultName>Textbox40</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -363,8 +431,7 @@
                       <rd:DefaultName>Textbox44</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -396,8 +463,7 @@
                       <rd:DefaultName>Textbox41</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -405,7 +471,6 @@
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
               </TablixCells>
@@ -439,8 +504,9 @@
         </TablixRowHierarchy>
         <DataSetName>DataSet1</DataSetName>
         <Top>0.10583cm</Top>
+        <Left>0cm</Left>
         <Height>1.2cm</Height>
-        <Width>15.11993cm</Width>
+        <Width>16.40324cm</Width>
         <Style>
           <Border>
             <Style>None</Style>
@@ -448,13 +514,13 @@
         </Style>
       </Tablix>
     </ReportItems>
-    <Height>1.48959in</Height>
+    <Height>0.61459in</Height>
     <Style />
   </Body>
   <Width>6.45797in</Width>
   <Page>
     <PageHeader>
-      <Height>3.65125cm</Height>
+      <Height>2.69875cm</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
@@ -475,6 +541,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>NazivOrg</rd:DefaultName>
+          <Left>0cm</Left>
           <Height>0.62646cm</Height>
           <Width>7.52708cm</Width>
           <Style>
@@ -536,7 +603,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox3</rd:DefaultName>
-          <Top>0.92287cm</Top>
+          <Top>0.76757cm</Top>
           <Left>4.31334cm</Left>
           <Height>0.6cm</Height>
           <Width>3.61125cm</Width>
@@ -552,7 +619,7 @@
           </Style>
         </Textbox>
         <Line Name="Line2">
-          <Top>1.87565cm</Top>
+          <Top>1.54396cm</Top>
           <Height>0cm</Height>
           <Width>16.40324cm</Width>
           <ZIndex>3</ZIndex>
@@ -563,7 +630,8 @@
           </Style>
         </Line>
         <Line Name="Line4">
-          <Top>3.24266cm</Top>
+          <Top>2.61551cm</Top>
+          <Left>0cm</Left>
           <Height>0cm</Height>
           <Width>16.40324cm</Width>
           <ZIndex>4</ZIndex>
@@ -588,7 +656,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.17081cm</Top>
+          <Top>1.83912cm</Top>
           <Height>0.6cm</Height>
           <Width>2.68365cm</Width>
           <ZIndex>5</ZIndex>
@@ -617,7 +685,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.17081cm</Top>
+          <Top>1.83912cm</Top>
           <Left>2.75421cm</Left>
           <Height>0.6cm</Height>
           <Width>3.05654cm</Width>
@@ -647,8 +715,8 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.17081cm</Top>
-          <Left>10.2434cm</Left>
+          <Top>1.83912cm</Top>
+          <Left>12.00056cm</Left>
           <Height>0.6cm</Height>
           <Width>1.67152cm</Width>
           <ZIndex>7</ZIndex>
@@ -677,8 +745,8 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.17081cm</Top>
-          <Left>7.95987cm</Left>
+          <Top>1.83912cm</Top>
+          <Left>9.37307cm</Left>
           <Height>0.6cm</Height>
           <Width>1.65735cm</Width>
           <ZIndex>8</ZIndex>
@@ -707,10 +775,10 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.17081cm</Top>
-          <Left>12.61993cm</Left>
+          <Top>1.83912cm</Top>
+          <Left>14.37709cm</Left>
           <Height>0.6cm</Height>
-          <Width>2.02615cm</Width>
+          <Width>1.73511cm</Width>
           <ZIndex>9</ZIndex>
           <Style>
             <Border>
@@ -723,7 +791,8 @@
           </Style>
         </Textbox>
         <Line Name="Line3">
-          <Top>1.69926cm</Top>
+          <Top>1.68507cm</Top>
+          <Left>0cm</Left>
           <Height>0cm</Height>
           <Width>16.40324cm</Width>
           <ZIndex>10</ZIndex>
@@ -748,8 +817,8 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.17081cm</Top>
-          <Left>5.9714cm</Left>
+          <Top>1.83912cm</Top>
+          <Left>7.09406cm</Left>
           <Height>0.6cm</Height>
           <Width>1.95319cm</Width>
           <ZIndex>11</ZIndex>
@@ -781,7 +850,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Datun</rd:DefaultName>
-          <Top>0.92287cm</Top>
+          <Top>0.76757cm</Top>
           <Left>8.0657cm</Left>
           <Height>0.6cm</Height>
           <Width>2.5cm</Width>
@@ -804,7 +873,7 @@
       </Style>
     </PageHeader>
     <PageFooter>
-      <Height>1.34937cm</Height>
+      <Height>0.9525cm</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
@@ -825,7 +894,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox13</rd:DefaultName>
-          <Top>0.33514cm</Top>
+          <Top>0.14111cm</Top>
           <Left>6.5865cm</Left>
           <Height>0.6cm</Height>
           <Width>1.26607cm</Width>
@@ -856,7 +925,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>PageNumber</rd:DefaultName>
-          <Top>0.33514cm</Top>
+          <Top>0.14111cm</Top>
           <Left>8.0657cm</Left>
           <Height>0.6cm</Height>
           <Width>2.5cm</Width>

@@ -9,10 +9,10 @@
               <Width>2.03984cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>9.99555cm</Width>
+              <Width>10.42752cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>2.76109cm</Width>
+              <Width>3.09989cm</Width>
             </TablixColumn>
           </TablixColumns>
           <TablixRows>
@@ -134,7 +134,7 @@
         <DataSetName>DataSet1</DataSetName>
         <Top>0.31433cm</Top>
         <Height>0.6cm</Height>
-        <Width>14.79648cm</Width>
+        <Width>15.56725cm</Width>
         <Style>
           <Border>
             <Style>None</Style>
@@ -205,7 +205,7 @@
         </Style>
       </Textbox>
     </ReportItems>
-    <Height>1.02083in</Height>
+    <Height>0.85416in</Height>
     <Style />
   </Body>
   <Width>6.12884in</Width>
@@ -232,7 +232,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox28</rd:DefaultName>
-          <Left>12.63528cm</Left>
+          <Left>13.06725cm</Left>
           <Height>0.6cm</Height>
           <Width>2.5cm</Width>
           <Style>
@@ -283,7 +283,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>=Format(First(Fields!Datnar.Value, "DataSet1"), "dd/MM/yyyy")</Value>
+                  <Value>=Format(First(Fields!Datnar.Value, "DataSet1"), "dd.MM.yyyy")</Value>
                   <Style>
                     <FontWeight>Bold</FontWeight>
                   </Style>
@@ -311,7 +311,7 @@
         <Line Name="Line1">
           <Top>3.12208cm</Top>
           <Height>0cm</Height>
-          <Width>15.13528cm</Width>
+          <Width>15.56725cm</Width>
           <ZIndex>3</ZIndex>
           <Style>
             <Border>
@@ -322,7 +322,7 @@
         <Line Name="Line2">
           <Top>1.98493cm</Top>
           <Height>0cm</Height>
-          <Width>15.13528cm</Width>
+          <Width>15.56725cm</Width>
           <ZIndex>4</ZIndex>
           <Style>
             <Border>
@@ -405,7 +405,7 @@
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
           <Top>2.16132cm</Top>
-          <Left>12.04227cm</Left>
+          <Left>12.46736cm</Left>
           <Height>0.6cm</Height>
           <Width>2.46317cm</Width>
           <ZIndex>7</ZIndex>
