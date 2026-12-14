@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <Body>
     <ReportItems>
@@ -45,6 +45,12 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -79,6 +85,12 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -109,6 +121,12 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -143,8 +161,7 @@
                       <rd:DefaultName>Konto1</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -173,8 +190,7 @@
                       <rd:DefaultName>Nazkont</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -206,8 +222,7 @@
                       <rd:DefaultName>Vrijed1</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -246,6 +261,12 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -276,6 +297,12 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -310,6 +337,12 @@
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
+                        <LeftBorder>
+                          <Style>None</Style>
+                        </LeftBorder>
+                        <RightBorder>
+                          <Style>None</Style>
+                        </RightBorder>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -344,8 +377,7 @@
                       <rd:DefaultName>Textbox163</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -374,8 +406,7 @@
                       <rd:DefaultName>Textbox164</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -407,8 +438,7 @@
                       <rd:DefaultName>Textbox170</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
-                          <Style>Solid</Style>
+                          <Style>None</Style>
                         </Border>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -478,13 +508,13 @@
         </Style>
       </Tablix>
     </ReportItems>
-    <Height>3.36458in</Height>
+    <Height>1.125in</Height>
     <Style />
   </Body>
-  <Width>6.4118in</Width>
+  <Width>6.4172in</Width>
   <Page>
     <PageHeader>
-      <Height>3.65125cm</Height>
+      <Height>2.85833cm</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
@@ -616,10 +646,9 @@
           </Style>
         </Textbox>
         <Line Name="Line2">
-          <Top>2.16132cm</Top>
-          <Left>0.07607cm</Left>
+          <Top>1.8791cm</Top>
           <Height>0cm</Height>
-          <Width>16.19708cm</Width>
+          <Width>16.24661cm</Width>
           <ZIndex>4</ZIndex>
           <Style>
             <Border>
@@ -628,7 +657,8 @@
           </Style>
         </Line>
         <Line Name="Line4">
-          <Top>3.52833cm</Top>
+          <Top>2.72604cm</Top>
+          <Left>0.02654cm</Left>
           <Height>0cm</Height>
           <Width>16.27315cm</Width>
           <ZIndex>5</ZIndex>
@@ -653,7 +683,8 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.45648cm</Top>
+          <Top>2.02021cm</Top>
+          <Left>0.08891cm</Left>
           <Height>0.6cm</Height>
           <Width>2.75421cm</Width>
           <ZIndex>6</ZIndex>
@@ -682,8 +713,8 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.45648cm</Top>
-          <Left>2.75421cm</Left>
+          <Top>2.02021cm</Top>
+          <Left>2.84312cm</Left>
           <Height>0.6cm</Height>
           <Width>3.05654cm</Width>
           <ZIndex>7</ZIndex>
@@ -712,8 +743,8 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox29</rd:DefaultName>
-          <Top>2.45648cm</Top>
-          <Left>12.79411cm</Left>
+          <Top>2.02021cm</Top>
+          <Left>13.41219cm</Left>
           <Height>0.6cm</Height>
           <Width>2.37011cm</Width>
           <ZIndex>8</ZIndex>
@@ -729,9 +760,8 @@
         </Textbox>
         <Line Name="Line3">
           <Top>1.98493cm</Top>
-          <Left>0.08891cm</Left>
           <Height>0cm</Height>
-          <Width>16.19707cm</Width>
+          <Width>16.28598cm</Width>
           <ZIndex>9</ZIndex>
           <Style>
             <Border>
@@ -748,6 +778,7 @@
                 <TextRun>
                   <Value>=Format(First(Fields!Datun.Value, "DataSet1"), "dd.MM.yyyy")</Value>
                   <Style>
+                    <FontWeight>Bold</FontWeight>
                     <Format>d</Format>
                     <Language>bs-Latn-BA</Language>
                   </Style>
@@ -781,6 +812,7 @@
                 <TextRun>
                   <Value>=Format(First(Fields!Datnar.Value, "DataSet1"), "dd.MM.yyyy")</Value>
                   <Style>
+                    <FontWeight>Bold</FontWeight>
                     <Format>d</Format>
                     <Language>bs-Latn-BA</Language>
                   </Style>
@@ -813,9 +845,74 @@
       </Style>
     </PageHeader>
     <PageFooter>
-      <Height>2.54cm</Height>
+      <Height>0.84667cm</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
+      <ReportItems>
+        <Textbox Name="Textbox19">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>Strana</Value>
+                  <Style />
+                </TextRun>
+              </TextRuns>
+              <Style>
+                <TextAlign>Right</TextAlign>
+              </Style>
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>Textbox13</rd:DefaultName>
+          <Top>0.10583cm</Top>
+          <Left>6.29349cm</Left>
+          <Height>0.6cm</Height>
+          <Width>1.26607cm</Width>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+        <Textbox Name="PageNumber">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>=Globals!PageNumber</Value>
+                  <Style />
+                </TextRun>
+              </TextRuns>
+              <Style>
+                <TextAlign>Left</TextAlign>
+              </Style>
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>PageNumber</rd:DefaultName>
+          <Top>0.10583cm</Top>
+          <Left>7.49249cm</Left>
+          <Height>0.6cm</Height>
+          <Width>2.5cm</Width>
+          <ZIndex>1</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+      </ReportItems>
       <Style>
         <Border>
           <Style>None</Style>
