@@ -92,11 +92,11 @@
                     <GridViewColumn Header="Kljnaz" DisplayMemberBinding="{Binding Kljnaz}" Width="200"/>
                     <GridViewColumn Header="Kljnaz1" DisplayMemberBinding="{Binding Kljnaz1}" Width="200"/>
                     <GridViewColumn Header="Ident" DisplayMemberBinding="{Binding Ident}" Width="200"/>
-                    <GridViewColumn Header="Datun" DisplayMemberBinding="{Binding Datun}" Width="200"/>
+                    <GridViewColumn Header="Datun" DisplayMemberBinding="{Binding Datun, StringFormat='{}{0:dd.MM.yyyy}', ConverterCulture=de-DE}" Width="200"/>
                     <GridViewColumn Header="Analst" DisplayMemberBinding="{Binding Analst}" Width="200"/>
                     <GridViewColumn Header="Brdok" DisplayMemberBinding="{Binding Brdok}" Width="200"/>
                     <GridViewColumn Header="Brnar" DisplayMemberBinding="{Binding Brnar}" Width="200"/>
-                    <GridViewColumn Header="Datnar" DisplayMemberBinding="{Binding Datnar}" Width="200"/>
+                    <GridViewColumn Header="Datnar" DisplayMemberBinding="{Binding Datnar, StringFormat='{}{0:dd.MM.yyyy}', ConverterCulture=de-DE}" Width="200"/>
                     <GridViewColumn Header="Brfak" DisplayMemberBinding="{Binding Brfak}" Width="200"/>
                     <GridViewColumn Header="Kolic" DisplayMemberBinding="{Binding Kolic}" Width="200"/>
                     <GridViewColumn Header="Nc" DisplayMemberBinding="{Binding Nc}" Width="200"/>
