@@ -3,7 +3,44 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Prijava | Materijalno" Width="500" Height="640" ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen" Background="{StaticResource FinanceCanvas}"
-        FontFamily="Segoe UI" Foreground="{StaticResource FinanceInk}" Loaded="Window_Loaded">
+        FontFamily="Segoe UI" Foreground="{StaticResource FinanceInk}" UseLayoutRounding="True" SnapsToDevicePixels="True" Loaded="Window_Loaded">
+    <Window.Resources>
+        <ControlTemplate x:Key="LoginInputTemplate" TargetType="{x:Type Control}">
+            <Border x:Name="FieldBorder" CornerRadius="5" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                    SnapsToDevicePixels="True">
+                <ScrollViewer x:Name="PART_ContentHost" Padding="{TemplateBinding Padding}" Focusable="False"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                              HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="FieldBorder" Property="BorderBrush" Value="#7EABA9"/>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                    <Setter TargetName="FieldBorder" Property="BorderBrush" Value="{StaticResource FinanceAccent}"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="FieldBorder" Property="Opacity" Value="0.5"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <Style x:Key="LoginInputStyle" TargetType="{x:Type Control}">
+            <Setter Property="Template" Value="{StaticResource LoginInputTemplate}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="MinHeight" Value="48"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="{StaticResource FinanceInk}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource FinanceLine}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        </Style>
+    </Window.Resources>
     <Grid Margin="32">
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <StackPanel Margin="0,4,0,24">
@@ -14,10 +51,9 @@
         <Border Grid.Row="1" Background="White" CornerRadius="10" BorderBrush="{StaticResource FinanceLine}" BorderThickness="1" Padding="26" VerticalAlignment="Top">
             <StackPanel>
                 <Label Content="_Korisničko ime" Target="{Binding ElementName=UserNameBox}" Padding="0,0,0,7"/>
-                <TextBox x:Name="UserNameBox" Height="40" MaxLength="50" AutomationProperties.Name="Korisničko ime"/>
+                <TextBox x:Name="UserNameBox" Style="{StaticResource LoginInputStyle}" MaxLength="50" AutomationProperties.Name="Korisničko ime"/>
                 <Label Content="_Šifra" Target="{Binding ElementName=PasswordInput}" Padding="0,20,0,7"/>
-                <PasswordBox x:Name="PasswordInput" Height="40" Padding="10,6" FontSize="16" VerticalContentAlignment="Center" MaxLength="128"
-                             BorderBrush="{StaticResource FinanceLine}" BorderThickness="1" AutomationProperties.Name="Šifra"/>
+                <PasswordBox x:Name="PasswordInput" Style="{StaticResource LoginInputStyle}" MaxLength="128" AutomationProperties.Name="Šifra"/>
                 <TextBlock x:Name="ErrorText" Foreground="#B4233B" TextWrapping="Wrap" FontSize="12" MinHeight="36" Margin="0,12,0,8" AutomationProperties.LiveSetting="Assertive"/>
                 <Button x:Name="SignInButton" Content="Prijavi se" IsDefault="True" Click="SignIn_Click" Height="42"
                         Background="{StaticResource FinanceAccent}" Foreground="White"/>
