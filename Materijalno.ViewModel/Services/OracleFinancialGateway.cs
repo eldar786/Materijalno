@@ -14,7 +14,20 @@ namespace Materijalno.ViewModel.Services
             if (!DatabaseConfiguration.OracleExportEnabled)
                 throw new InvalidOperationException("Prijenos u Oracle nije uključen.");
             var connection = new OracleConnection(DatabaseConfiguration.OracleConnectionString);
-            connection.Open(); return connection;
+            try
+            {
+                connection.Open();
+                using (var command = new OracleCommand("SELECT SYS_CONTEXT('USERENV','CON_NAME'),SYS_CONTEXT('USERENV','CURRENT_SCHEMA') FROM DUAL", connection))
+                using (var reader = command.ExecuteReader())
+                {
+                    if (!reader.Read() ||
+                        !string.Equals(reader.GetString(0), DatabaseConfiguration.OracleExpectedPdb, StringComparison.OrdinalIgnoreCase) ||
+                        !string.Equals(reader.GetString(1), DatabaseConfiguration.OracleExpectedSchema, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidOperationException("Oracle veza ne pokazuje na očekivanu produkcijsku bazu i shemu. Prijenos nije izvršen.");
+                }
+                return connection;
+            }
+            catch { connection.Dispose(); throw; }
         }
 
         private static void Key(OracleCommand command, FinancialBatch batch)
@@ -27,6 +40,7 @@ namespace Materijalno.ViewModel.Services
 
         public RemoteJournalState Inspect(FinancialBatch batch, IList<Nalmat> lines)
         {
+            DatabaseConfiguration.EnsureFinancialExportAllowed(batch.SourceStatus, batch.CreatedAt);
             using (var connection = Open())
             {
                 int headers;
@@ -57,6 +71,7 @@ namespace Materijalno.ViewModel.Services
 
         public void SendAtomically(FinancialBatch batch, IList<Nalmat> lines)
         {
+            DatabaseConfiguration.EnsureFinancialExportAllowed(batch.SourceStatus, batch.CreatedAt);
             FinancialPostingService.Validate(lines);
             var mapped = FinancialPostingService.OracleLines(batch, lines);
             using (var connection = Open())

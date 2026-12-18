@@ -1,4 +1,4 @@
-using Materijalno.Model.Services;
+﻿using Materijalno.Model.Services;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -41,7 +41,7 @@ namespace Materijalno.ViewModel
         public static Komitenti selectedKomitent;
         public static Mat selectedMat;
         string connectionString = Materijalno.Model.Services.DatabaseConfiguration.MaterialConnectionString;
-        string queryStringStaraSifra_Ime = "SELECT STARA_SIFRA, IME FROM [FINANSIJE2-LINKED SERVER]..[IBS].[GR_KOMITENTI]";
+        string queryStringStaraSifra_Ime = Materijalno.Model.Services.DatabaseConfiguration.FinancialPartnersQuery;
         string currentNazivZaSifruKomitenta;
         public int CurrentIndex = 0;
         public static bool isNovaKalkulacijaClicked = false;

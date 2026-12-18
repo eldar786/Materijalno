@@ -13,7 +13,7 @@ namespace Materijalno.ViewModel.Services
         public RelayCommand FormirajCommand { get; }
         public event PropertyChangedEventHandler PropertyChanged;
         protected FinancialOrderViewModel(string status)
-        { _status = status; FormirajCommand = new RelayCommand(Formiraj); }
+        { _status = status; FormirajCommand = new RelayCommand(Formiraj, () => DatabaseConfiguration.OracleExportAllowedForStatus(_status)); }
 
         public Materijalno.Model.EntityModels.FinancialBatch PrepareLocal()
         {
@@ -24,8 +24,10 @@ namespace Materijalno.ViewModel.Services
         {
             try
             {
+                if (!DatabaseConfiguration.OracleExportAllowedForStatus(_status)) return;
                 var service = new FinancialPostingService();
                 var batch = PrepareLocal();
+                DatabaseConfiguration.EnsureFinancialExportAllowed(batch.SourceStatus, batch.CreatedAt);
                 if (batch.State == "Sent")
                 {
                     MessageBox.Show("Nalog " + batch.Number.ToString("D4") + " je već prenesen u finansijsko knjigovodstvo.", "Finansijski nalog", MessageBoxButton.OK, MessageBoxImage.Information);

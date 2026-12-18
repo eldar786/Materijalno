@@ -40,7 +40,7 @@ namespace Materijalno.ViewModel
         private SifarnikSkladista currentItemTabSkladista;
         string connectionString = Materijalno.Model.Services.DatabaseConfiguration.MaterialConnectionString;
 
-        string queryStringStaraSifra_Ime = "SELECT STARA_SIFRA, IME FROM [FINANSIJE2-LINKED SERVER]..[IBS].[GR_KOMITENTI]";
+        string queryStringStaraSifra_Ime = Materijalno.Model.Services.DatabaseConfiguration.FinancialPartnersQuery;
         string currentNazivZaSifruKomitenta;
         public int CurrentIndex = 0;
         public event PropertyChangedEventHandler PropertyChanged;

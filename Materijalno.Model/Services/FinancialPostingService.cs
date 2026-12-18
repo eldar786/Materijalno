@@ -171,6 +171,7 @@ namespace Materijalno.Model.Services
                 {
                     db.Database.ExecuteSqlRaw("DECLARE @r int; EXEC @r=sys.sp_getapplock @Resource={0},@LockMode='Exclusive',@LockOwner='Session',@LockTimeout=15000; IF @r<0 THROW 51001,N'Prijenos naloga je već u toku.',1;", resource);
                     var batch = db.FinancialBatches.Single(b => b.Id == batchId);
+                    DatabaseConfiguration.EnsureFinancialExportAllowed(batch.SourceStatus, batch.CreatedAt);
                     var lines = db.Nalmat.Where(n => n.BatchId == batchId).OrderBy(n => n.LineNumber).ThenBy(n => n.Id).ToList();
                     if (batch.State == "Sent") return batch;
                     Validate(lines);
